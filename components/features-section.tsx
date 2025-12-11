@@ -1,4 +1,6 @@
 import { Check } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import Link from "next/link";
 
 export function FeaturesSection() {
   const leftFeatures = [
@@ -31,7 +33,7 @@ export function FeaturesSection() {
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-3 gap-12 items-center">
+        <div className="grid lg:grid-cols-3 gap-12 items-center mb-12">
           {/* Left features */}
           <div className="space-y-6">
             {leftFeatures.map((feature, index) => (
@@ -61,7 +63,7 @@ export function FeaturesSection() {
               <div className="relative w-[280px] h-[560px] bg-gradient-to-br from-gray-900 to-black border-4 border-gray-800 rounded-[2.5rem] p-3 shadow-2xl">
                 <div className="w-full h-full bg-black rounded-[2rem] overflow-hidden">
                   <img
-                    src="/vocafy-app-learning-modes-interface-with-cards-lea.jpg"
+                    src="/app2.jpeg"
                     alt="Vocafy Learning Modes"
                     className="w-full h-full object-cover"
                   />
@@ -89,6 +91,14 @@ export function FeaturesSection() {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="text-center">
+              <Link href="https://app.vocafy.ch/wordlists">
+          <Button size="lg" className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold px-8">
+            Test now
+          </Button>
+          </Link>
         </div>
       </div>
     </section>

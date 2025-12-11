@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Instagram } from "lucide-react"
+import Link from "next/link";
 
 export function InstagramSection() {
   return (
@@ -25,9 +26,10 @@ export function InstagramSection() {
                 <p className="text-cyan-400 font-semibold">#LearnWithVocafy #VocafyAdventure</p>
               </div>
 
+              <Link href="https://instagram.com/vocafy_app">
               <Button size="lg" className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold">
                 Click here to get to our account
-              </Button>
+              </Button></Link>
             </div>
 
             {/* Right content - Visual element */}
@@ -35,7 +37,7 @@ export function InstagramSection() {
               <div className="relative w-64 h-64">
                 <div className="absolute inset-0 bg-cyan-500/20 rounded-full blur-[60px]" />
                 <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-cyan-500/30">
-                  <img src="/vocafy-app-circular-interface-modes.jpg" alt="Vocafy App" className="w-full h-full object-cover" />
+                  <img src="/instagram1.png" alt="Vocafy App" className="w-full h-full object-cover" />
                 </div>
               </div>
             </div>

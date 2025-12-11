@@ -9,7 +9,10 @@ export function Footer() {
               VOC<span className="text-white">A</span>FY
             </div>
             <p className="text-sm text-gray-400 mb-2">Try it out now!</p>
-            <a href="#" className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors">
+            <a
+              href="https://app.vocafy.ch/"
+              className="text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
               Launch App →
             </a>
           </div>
@@ -19,17 +22,26 @@ export function Footer() {
             <h3 className="text-white font-semibold mb-4">ABOUT</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/about"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Vocafy
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/programming"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Programming
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/contact"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Contact
                 </a>
               </li>
@@ -41,17 +53,26 @@ export function Footer() {
             <h3 className="text-white font-semibold mb-4">Learning Modes</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/study"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Studying
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/test"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Testing
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/matching"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Matching
                 </a>
               </li>
@@ -63,17 +84,26 @@ export function Footer() {
             <h3 className="text-white font-semibold mb-4">Legal</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/terms"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Privacy Policy
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/terms"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Terms & Conditions
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-cyan-400 transition-colors">
+                <a
+                  href="https://app.vocafy.ch/impressum"
+                  className="text-gray-400 hover:text-cyan-400 transition-colors"
+                >
                   Impressum
                 </a>
               </li>
@@ -91,7 +121,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-cyan-500/10 text-center text-sm text-gray-500">
-          © Vocafy 2024 All Rights Reserved
+          © Vocafy 2025 All Rights Reserved
         </div>
       </div>
     </footer>

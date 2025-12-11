@@ -12,12 +12,32 @@ export const metadata: Metadata = {
     "Learn vocabulary faster with Vocafy's innovative platform. Dynamic, engaging learning experience designed for students.",
   keywords: "vocabulary, learning, education, flashcards, study, language learning",
   authors: [{ name: "Vocafy Team" }],
+  generator: 'v0.app',
+    alternates: {
+    canonical: 'https://vocafy.ch',
+  },
+
   openGraph: {
     title: "Vocafy - Modern Vocabulary Learning App",
     description: "Learn vocabulary faster with Vocafy's innovative platform",
     type: "website",
+    url: "https://vocafy.ch",
+    siteName: "Vocafy",
   },
-    generator: 'v0.app'
+
+  icons: {
+    icon: [
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: light)',
+      },
+      {
+        url: '/icon-light-32x32.png',
+        media: '(prefers-color-scheme: dark)',
+      }
+    ],
+  },
+
 }
 
 export default function RootLayout({

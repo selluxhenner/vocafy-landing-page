@@ -11,6 +11,7 @@ export function NewsletterSection() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     // Handle newsletter subscription
+    setEmail("")
     console.log("Subscribe:", email)
   }
 

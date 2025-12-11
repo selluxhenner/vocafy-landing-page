@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button"
 import { GraduationCap, Zap, Target, TrendingUp } from "lucide-react"
 
 export function BenefitsSection() {
@@ -55,12 +54,6 @@ export function BenefitsSection() {
               </div>
             )
           })}
-        </div>
-
-        <div className="text-center">
-          <Button size="lg" className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold px-8">
-            Test now
-          </Button>
         </div>
       </div>
     </section>

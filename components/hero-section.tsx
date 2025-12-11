@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button"
+import Link from "next/link";
 
 export function HeroSection() {
   return (
@@ -33,9 +34,7 @@ export function HeroSection() {
             </div>
 
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold px-8">
-                Test it out now
-              </Button>
+              <Link href="https://app.vocafy.ch/">
               <Button
                 size="lg"
                 variant="outline"
@@ -43,6 +42,7 @@ export function HeroSection() {
               >
                 Overview
               </Button>
+              </Link>
             </div>
           </div>
 
@@ -53,10 +53,10 @@ export function HeroSection() {
               <div className="absolute inset-0 bg-cyan-500/30 blur-[80px] scale-110" />
 
               {/* Phone mockup */}
-              <div className="relative w-[300px] h-[600px] bg-gradient-to-br from-gray-900 to-black border-4 border-gray-800 rounded-[3rem] p-4 shadow-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500">
+              <div className="relative w-[300px] h-[600px] bg-gradient-to-br from-gray-900 to-black border-4 border-gray-800 rounded-[3rem] p-2 shadow-2xl transform rotate-6 hover:rotate-0 transition-transform duration-500">
                 <div className="w-full h-full bg-black rounded-[2.5rem] overflow-hidden">
                   <img
-                    src="/vocafy-app-home-screen-with-hexagon-buttons.jpg"
+                    src="/app1.jpeg"
                     alt="Vocafy App Interface"
                     className="w-full h-full object-cover"
                   />

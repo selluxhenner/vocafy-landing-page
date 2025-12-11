@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button"
+import Link from "next/link";
 
 export function StorySection() {
   return (
@@ -31,16 +32,18 @@ export function StorySection() {
               </p>
             </div>
 
+              <Link href="https://app.vocafy.ch/wordlists">
             <Button size="lg" className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold px-8">
               Test now
             </Button>
+            </Link>
           </div>
 
           {/* Right content - Image */}
           <div className="relative">
             <div className="absolute inset-0 bg-blue-500/20 blur-[80px]" />
             <div className="relative rounded-2xl overflow-hidden border border-cyan-500/20">
-              <img src="/abstract-blue-learning-text-modern-education.jpg" alt="Learning Visualization" className="w-full h-auto" />
+              <img src="/study_background1.jpg" alt="Learning Visualization" className="w-full h-auto" />
             </div>
           </div>
         </div>

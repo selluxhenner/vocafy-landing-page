@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
+import Link from "next/link";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -21,9 +22,8 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-black/80 backdrop-blur-lg border-b border-cyan-500/10" : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-black/80 backdrop-blur-lg border-b border-cyan-500/10" : "bg-transparent"
+        }`}
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
@@ -77,9 +77,12 @@ export function Navbar() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <button className="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Login</button>
-            <Button className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold">Test it out now</Button>
-          </div>
+            <Link href="https://app.vocafy.ch/profile">
+              <button className="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Login</button>
+              </Link>
+            <Link href="https://app.vocafy.ch/wordlists">
+              <Button className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold">Test it out now</Button>
+            </Link></div>
         </div>
       </div>
     </nav>
