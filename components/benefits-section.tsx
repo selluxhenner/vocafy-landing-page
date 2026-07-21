@@ -1,60 +1,59 @@
 import { GraduationCap, Zap, Target, TrendingUp } from "lucide-react"
+import { Reveal, RevealGroup, RevealItem } from "@/components/reveal"
 
 export function BenefitsSection() {
   const benefits = [
     {
       icon: GraduationCap,
-      title: "Get better grades by learning with Vocafy",
-      description:
-        "Vocafy helps students train effectively for tests and exams with proven learning methods that work.",
+      title: "Get better grades",
+      description: "Train effectively for tests and exams with proven methods that actually stick.",
     },
     {
       icon: Zap,
-      title: "Learn faster, better and train for your test",
-      description: "Our advanced learning algorithms adapt to your pace, helping you master vocabulary in record time.",
+      title: "Learn faster",
+      description: "Smart learning modes adapt to your pace, so you master vocabulary in record time.",
     },
     {
       icon: Target,
-      title: "Learn with our complicated learn & correct process",
-      description: "Our unique learn and correct methodology ensures long-term retention and deep understanding.",
+      title: "Learn & correct",
+      description: "Our learn-and-correct flow reinforces mistakes for long-term retention and deep understanding.",
     },
     {
       icon: TrendingUp,
-      title: "Explore different lernmethods and test what works best for you",
-      description: "Our team is here to assist you if there is any problem with your Lernprogress or Wordlists.",
+      title: "Find what works for you",
+      description: "Explore different learning methods and test which one fits your study style best.",
     },
   ]
 
   return (
-    <section id="benefits" className="py-20 relative">
+    <section id="benefits" className="relative py-24 md:py-28">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-white mb-4">Learn Benefits</h2>
-          <p className="text-lg text-gray-400">Why learning with Vocafy works better than traditional apps</p>
-        </div>
+        <Reveal direction="up" className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="eyebrow">Why Vocafy</span>
+          <h2 className="font-display mt-4 text-4xl font-semibold text-white md:text-5xl">
+            Built to make vocabulary stick
+          </h2>
+          <p className="mt-4 text-lg text-gray-400">Why learning with Vocafy works better than traditional apps.</p>
+        </Reveal>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-12">
+        <RevealGroup className="grid gap-6 md:grid-cols-2">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon
             return (
-              <div key={index} className="group relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                <div className="relative bg-gray-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-2xl p-6 hover:border-cyan-500/50 transition-all duration-300">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center border border-cyan-500/20">
-                      <Icon className="w-6 h-6 text-cyan-400" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-white mb-2">{benefit.title}</h3>
-                      <p className="text-sm text-gray-400 leading-relaxed">{benefit.description}</p>
-                    </div>
+              <RevealItem key={index} className="glass glass-hover p-7">
+                <div className="flex items-start gap-5">
+                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10">
+                    <Icon className="h-6 w-6 text-cyan-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-gray-400">{benefit.description}</p>
                   </div>
                 </div>
-              </div>
+              </RevealItem>
             )
           })}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   )

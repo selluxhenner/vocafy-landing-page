@@ -1,88 +1,70 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import Link from "next/link";
+import Link from "next/link"
+import { site, routes } from "@/lib/site"
+
+const NAV_LINKS: { href: string; label: string }[] = [
+  { href: routes.vocabularyLearning, label: "Vocabulary" },
+  { href: routes.vocabularyTest, label: "Tests" },
+  { href: routes.languageLearning, label: "Languages" },
+  { href: routes.blog, label: "Blog" },
+]
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
+    const handleScroll = () => setIsScrolled(window.scrollY > 10)
+    handleScroll()
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    element?.scrollIntoView({ behavior: "smooth" })
-  }
-
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-black/80 backdrop-blur-lg border-b border-cyan-500/10" : "bg-transparent"
-        }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isScrolled ? "border-b border-white/[0.06] bg-black/70 backdrop-blur-xl" : "border-b border-transparent bg-transparent"
+      }`}
     >
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-12">
-            <div className="text-2xl font-bold tracking-wider text-cyan-400">
-              VOC<span className="text-white">A</span>FY
-            </div>
-            <div className="hidden md:flex items-center gap-6 text-sm">
-              <button
-                onClick={() => scrollToSection("overview")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Overview
-              </button>
-              <button
-                onClick={() => scrollToSection("features")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Features
-              </button>
-              <button
-                onClick={() => scrollToSection("benefits")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Learn Benefits
-              </button>
-              <button
-                onClick={() => scrollToSection("stats")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Stats
-              </button>
-              <button
-                onClick={() => scrollToSection("reviews")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Reviews
-              </button>
-              <button
-                onClick={() => scrollToSection("questions")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Questions
-              </button>
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="text-gray-400 hover:text-cyan-400 transition-colors"
-              >
-                Contact
-              </button>
+          <div className="flex items-center gap-10">
+            <Link href="/" aria-label={`${site.name} home`} className="flex items-center">
+              <img src="/logo-white.png" alt="Vocafy logo" className="h-8" />
+            </Link>
+            <div className="hidden items-center gap-6 text-sm lg:flex">
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.href
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`relative transition-colors hover:text-white ${
+                      isActive
+                        ? "text-cyan-400 after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:bg-cyan-400"
+                        : "text-gray-400"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Link href="https://app.vocafy.ch/profile">
-              <button className="text-sm text-gray-400 hover:text-cyan-400 transition-colors">Login</button>
-              </Link>
-            <Link href="https://app.vocafy.ch/wordlists">
-              <Button className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold">Test it out now</Button>
-            </Link></div>
+            <Link href={`${site.appUrl}/profile`} className="hidden sm:block">
+              <span className="text-sm text-gray-400 transition-colors hover:text-white">Login</span>
+            </Link>
+            <Link href={`${site.appUrl}/wordlists`}>
+              <Button className="rounded-full bg-cyan-500 font-semibold text-black hover:bg-cyan-400">
+                Test it out
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
     </nav>

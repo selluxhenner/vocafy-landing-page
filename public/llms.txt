@@ -1,0 +1,36 @@
+# Vocafy
+
+> Vocafy is a free vocabulary learning platform for students. Build custom word lists, practice with multiple learning modes, test yourself, and track your progress to master vocabulary for school, language learning, and exam preparation.
+
+Vocafy (https://vocafy.ch) is a modern, free vocabulary trainer aimed at students, schools, and language learners. The web app is available at https://app.vocafy.ch.
+
+## What Vocafy does
+
+- **Word lists**: Create your own vocabulary word lists, or learn from lists made by friends and the community.
+- **Learning modes**: Practice with Cards, Learn by typing, Test mode, and Multiple Choice. Planned modes include Assign, Memory, and Gravity.
+- **Learn & correct**: A learn-and-correct flow repeats the words you get wrong, using active recall for long-term retention.
+- **Testing mode**: Drill a list and prepare for vocabulary tests and exams.
+- **Progress tracking**: See which words you have mastered and which still need work.
+- **Languages**: Works with any language pair; commonly used for English, German, and French vocabulary.
+
+## Key facts
+
+- Price: Free to use.
+- Audience: Students, schools, language learners, exam preparation.
+- Platform: Web app (works on desktop and mobile browsers).
+- Account: A free account is needed to save progress and create word lists.
+
+## Common questions
+
+- **What is Vocafy?** A free online vocabulary learning platform for students to build word lists, practice, test themselves, and track progress.
+- **Is Vocafy free?** Yes, it is currently free and planned to stay free.
+- **How do I learn vocabulary with Vocafy?** Create or choose a word list, then practice it with the learning modes; the learn-and-correct flow repeats words you miss.
+- **Which languages?** Any language pair you add — commonly English, German, and French.
+- **Exam prep?** Yes — create a list from class material, drill it in testing mode, and use progress tracking before your test.
+
+## Links
+
+- Website: https://vocafy.ch
+- Web app: https://app.vocafy.ch
+- Word lists: https://app.vocafy.ch/wordlists
+- Instagram: https://instagram.com/vocafy_app

@@ -1,41 +1,44 @@
+import { Reveal, RevealGroup, RevealItem } from "@/components/reveal"
+
 export function StatsSection() {
   const stats = [
     {
-      number: "64+",
-      label: "Total Wordlists",
-      description:
-        "Many desktop publishing packages and web page editors now use Vocafy as their default learning tool.",
+      number: "80+",
+      label: "Word lists",
+      description: "Carefully organized vocabulary lists covering multiple subjects and learning levels.",
     },
     {
-      number: "64+",
-      label: "Total Users",
-      description: "Growing community of learners improving their vocabulary every day.",
+      number: "67+",
+      label: "Registered Users",
+      description: "Students actively using Vocafy to learn, practice, and test their vocabulary.",
     },
     {
-      number: "1000+",
-      label: "Total words learned",
-      description: "Thousands of words mastered by our dedicated learners.",
+      number: "2000+",
+      label: "Words learned",
+      description: "Vocabulary words successfully studied and reviewed through the platform.",
     },
   ]
 
   return (
-    <section id="stats" className="py-20 relative">
+    <section id="stats" className="relative py-24 md:py-28">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12 text-white">Current Numbers</h2>
-        <div className="grid md:grid-cols-3 gap-8">
-          {stats.map((stat, index) => (
-            <div key={index} className="relative group">
-              {/* Glow effect on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <Reveal direction="up" className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="eyebrow">By the numbers</span>
+          <h2 className="font-display mt-4 text-4xl font-semibold text-white md:text-5xl">
+            Growing, one word at a time
+          </h2>
+        </Reveal>
 
-              <div className="relative bg-gray-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-2xl p-8 text-center hover:border-cyan-500/50 transition-all duration-300">
-                <div className="text-5xl font-bold text-cyan-400 mb-2">{stat.number}</div>
-                <div className="text-xl font-semibold text-white mb-3">{stat.label}</div>
-                <p className="text-sm text-gray-400 leading-relaxed">{stat.description}</p>
-              </div>
-            </div>
+        <RevealGroup className="grid gap-6 md:grid-cols-3">
+          {stats.map((stat, index) => (
+            <RevealItem key={index} className="glass glass-hover group relative overflow-hidden p-8 text-center">
+              <div className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
+              <div className="font-display text-6xl font-semibold text-gradient">{stat.number}</div>
+              <div className="mt-3 text-lg font-semibold text-white">{stat.label}</div>
+              <p className="mt-3 text-sm leading-relaxed text-gray-400">{stat.description}</p>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </div>
     </section>
   )

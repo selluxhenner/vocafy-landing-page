@@ -4,27 +4,27 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Dark sci-fi theme with cyan/blue neon accents */
-  --background: oklch(0.08 0 0); /* Very dark, almost black */
-  --foreground: oklch(0.98 0 0); /* Near white */
+  /* Refined dark "ink" theme — deep blue-black with a literary cyan accent */
+  --background: oklch(0.07 0.012 240); /* Deep ink, faint blue tint */
+  --foreground: oklch(0.97 0.005 240); /* Near white */
 
-  --card: oklch(0.12 0 0); /* Dark gray */
-  --card-foreground: oklch(0.98 0 0);
+  --card: oklch(0.13 0.012 240); /* Slightly raised ink */
+  --card-foreground: oklch(0.97 0.005 240);
 
-  --popover: oklch(0.12 0 0);
-  --popover-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.11 0.012 240);
+  --popover-foreground: oklch(0.97 0.005 240);
 
-  --primary: oklch(0.75 0.15 210); /* Cyan */
-  --primary-foreground: oklch(0.08 0 0); /* Dark text on cyan */
+  --primary: oklch(0.78 0.14 205); /* Cyan */
+  --primary-foreground: oklch(0.08 0.01 240); /* Dark text on cyan */
 
-  --secondary: oklch(0.25 0 0); /* Dark gray */
-  --secondary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.22 0.015 240); /* Muted ink */
+  --secondary-foreground: oklch(0.97 0.005 240);
 
-  --muted: oklch(0.25 0 0);
-  --muted-foreground: oklch(0.6 0 0);
+  --muted: oklch(0.22 0.015 240);
+  --muted-foreground: oklch(0.66 0.015 240);
 
-  --accent: oklch(0.75 0.15 210); /* Cyan accent */
-  --accent-foreground: oklch(0.08 0 0);
+  --accent: oklch(0.78 0.14 205); /* Cyan accent */
+  --accent-foreground: oklch(0.08 0.01 240);
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
@@ -52,8 +52,9 @@
 }
 
 @theme inline {
-  --font-sans: "Geist", "Geist Fallback";
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-jb), "JetBrains Mono", ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -98,7 +99,71 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Subtle ambient depth — a fixed radial wash behind everything */
+    background-image:
+      radial-gradient(60rem 60rem at 12% -10%, oklch(0.78 0.14 205 / 0.08), transparent 60%),
+      radial-gradient(50rem 50rem at 100% 8%, oklch(0.62 0.16 265 / 0.07), transparent 55%);
+    background-attachment: fixed;
   }
+  ::selection {
+    background: oklch(0.78 0.14 205 / 0.28);
+    color: white;
+  }
+}
+
+@layer components {
+  /* Editorial heading — serif display with tight tracking */
+  .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  /* Small label that sits above headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-cyan-300/90;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-gradient-to-r from-transparent to-cyan-400/70;
+  }
+
+  /* Glass surface used for every card across the site */
+  .glass {
+    @apply rounded-2xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-md;
+    box-shadow:
+      inset 0 1px 0 0 oklch(1 0 0 / 0.04),
+      0 24px 60px -24px oklch(0 0 0 / 0.6);
+  }
+  .glass-hover {
+    @apply transition-all duration-300 hover:border-cyan-400/40 hover:bg-white/[0.04] hover:-translate-y-0.5;
+  }
+
+  /* Cyan→indigo gradient text for emphasised words */
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* Hairline grid texture for section backgrounds */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 0.025) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent 75%);
+  }
+}
+
+/* Soft float for decorative word cards */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(var(--tw-rotate, 0)); }
+  50% { transform: translateY(-12px) rotate(var(--tw-rotate, 0)); }
+}
+.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
+.animate-float-slow.delay-1 { animation-delay: -2.5s; }
+.animate-float-slow.delay-2 { animation-delay: -4.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow { animation: none; }
 }
 
 /* Custom scrollbar */
@@ -107,14 +172,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: oklch(0.12 0 0);
+  background: oklch(0.1 0.012 240);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: oklch(0.75 0.15 210);
+  background: oklch(0.78 0.14 205 / 0.6);
   border-radius: 5px;
+  border: 2px solid oklch(0.1 0.012 240);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.65 0.15 210);
+  background: oklch(0.78 0.14 205);
 }
