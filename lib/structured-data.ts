@@ -26,7 +26,7 @@ export function organizationSchema() {
     name: site.name,
     legalName: site.organization.legalName,
     url: site.url,
-    logo: `${site.url}/icon-light-32x32.png`,
+    logo: `${site.url}/icon.png`,
     email: site.organization.email,
     foundingDate: site.organization.foundingYear,
     description: site.description,

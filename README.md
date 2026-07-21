@@ -1,30 +1,25 @@
-# Vocafy landing page
+# Vocafy Landing Page
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+Marketing and SEO landing page for [Vocafy](https://vocafy.ch) — a free vocabulary learning platform for students. Built with Next.js (App Router), Tailwind CSS and shadcn/ui.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/phenner18-5842s-projects/v0-vocafy-landing-page)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/gjzkWZQyaOX)
+## Pages
 
-## Overview
+- `/` — main landing page
+- `/vocabulary-learning`, `/vocabulary-test`, `/language-learning` — SEO landing pages
+- `/blog` — vocabulary learning blog
+- `/impressum` — legal notice
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+SEO infrastructure lives in `lib/site.ts` (single source of truth for metadata), `lib/structured-data.ts` (Schema.org JSON-LD), `app/sitemap.ts`, `app/robots.ts` and the generated OG/Twitter images in `app/opengraph-image.tsx` / `app/twitter-image.tsx`.
+
+## Development
+
+```bash
+pnpm install
+pnpm dev      # start dev server at http://localhost:3000
+pnpm build    # production build
+pnpm lint     # eslint
+```
 
 ## Deployment
 
-Your project is live at:
-
-**[https://vercel.com/phenner18-5842s-projects/v0-vocafy-landing-page](https://vercel.com/phenner18-5842s-projects/v0-vocafy-landing-page)**
-
-## Build your app
-
-Continue building your app on:
-
-**[https://v0.app/chat/gjzkWZQyaOX](https://v0.app/chat/gjzkWZQyaOX)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Deployed on Vercel. Production: [vocafy.ch](https://vocafy.ch) · App: [app.vocafy.ch](https://app.vocafy.ch)

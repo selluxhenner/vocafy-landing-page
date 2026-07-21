@@ -70,13 +70,8 @@ export const metadata: Metadata = {
     site: site.twitter,
     creator: site.twitter,
   },
-  icons: {
-    icon: [
-      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
-    ],
-    apple: "/icon-light-32x32.png",
-  },
+  // Icons are served via the app-router file conventions:
+  // app/favicon.ico (16/32/48), app/icon.png (512) and app/apple-icon.png (180)
 }
 
 export default function RootLayout({
