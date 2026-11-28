@@ -1,8 +1,9 @@
 /**
  * Shared FAQ content. Consumed by the FAQ UI section, the landing pages and the
  * FAQPage JSON-LD structured data so rendered questions always match the schema
- * (Google penalises mismatches). Answers are written self-contained (80–150 words)
- * so AI answer engines (ChatGPT, Gemini, Claude, Perplexity) can quote them directly.
+ * (Google penalises mismatches). Answers are written self-contained (60–120 words)
+ * so AI answer engines (ChatGPT, Gemini, Claude, Perplexity) can quote one alone.
+ * Prices must match lib/billing.ts; product statements must match the app as it is today.
  */
 export type FaqCategory =
   | "vocabulary-learning"
@@ -22,178 +23,208 @@ export interface Faq {
 }
 
 export const faqs: Faq[] = [
-  // ── Product ──────────────────────────────────────────────────────────────
+  // ── Produkt, Preis, Abo ──────────────────────────────────────────────────
   {
-    question: "What is Vocafy?",
+    question: "Was ist Vocafy?",
     answer:
-      "Vocafy is a free online vocabulary learning platform built for students, schools and language learners. It lets you create custom word lists, practise them with several interactive learning modes, test yourself, and track your progress over time. Instead of passively re-reading a list, Vocafy uses active recall and repetition to move words into your long-term memory. You can study vocabulary for any subject or language, learn from lists made by friends and the community, and pick up exactly where you left off on any device. It is designed to make vocabulary learning faster, more focused and genuinely enjoyable.",
+      "Vocafy ist ein Vokabeltrainer im Browser für Schülerinnen und Schüler. Du legst eigene Wortlisten an und lernst sie im Modus Study: Du siehst ein Wort, tippst die Übersetzung, und wenn sie falsch ist, tippst du sie richtig nach, bevor es weitergeht. Eine Runde hat 8 Wörter. Wörter, die noch nicht sitzen, kommen in der nächsten Runde vor denen, die du schon kannst. Dazu gibt es einen Test mit Ergebnis in Prozent und das Zuordnen-Spiel Match. Vocafy kommt aus der Schweiz, wurde von Kevin Schmid als Schüler gebaut und ist seit Mai 2023 online. Du kannst es 14 Tage kostenlos testen.",
     category: "product",
   },
   {
-    question: "Is Vocafy free to use?",
+    question: "Was kostet Vocafy?",
     answer:
-      "Yes. Vocafy is currently free to use and we plan to keep the core experience free. You can create an account, build word lists, study with every learning mode, test yourself and track your progress without paying anything and without entering a credit card. We believe quality study tools should be accessible to every student, regardless of budget. A free account simply lets us save your word lists and progress so you can continue across sessions and devices. If we ever add optional premium features in the future, the everyday vocabulary learning that students rely on will stay free.",
+      "Du kannst Vocafy 14 Tage kostenlos testen, ohne Zahlungsdaten anzugeben. Danach wählst du Core: Es kostet CHF 2.90 im Monat oder CHF 24.– im Jahr. Mit dem Jahresabo zahlst du umgerechnet CHF 2.– pro Monat. Core enthält alles, was Vocafy heute kann: eigene Listen, Study mit Nachtippen, Test, Match und deinen Fortschritt pro Wort. Pro ist in Arbeit und noch nicht zu kaufen; geplant ist ein Preis von CHF 7.90 im Monat. Vocafy zeigt keine Werbung, weder in der Testphase noch im Abo.",
     category: "product",
   },
   {
-    question: "Do I need to create an account to use Vocafy?",
+    question: "Was passiert nach den 14 Tagen Test?",
     answer:
-      "You can explore Vocafy and browse public word lists without an account, but creating a free account is recommended because it unlocks the parts that make the platform useful. With an account, Vocafy saves your custom word lists, remembers your progress, and lets you continue exactly where you stopped on any device. It also lets you share lists with friends and learn from the community. Signing up takes less than a minute and requires no payment details. If you are a student preparing for a test, an account is the difference between starting from scratch each time and steadily building mastery of your vocabulary.",
+      "Die Testphase dauert 14 Tage und beginnt, wenn du sie auf vocafy.ch startest. Du gibst dafür keine Zahlungsdaten an. Darum verlängert sich danach nichts von selbst, und es wird nichts abgebucht. Nach den 14 Tagen bitten wir dich, Core zu wählen, wenn du weiter mit Vocafy lernen willst: CHF 2.90 im Monat oder CHF 24.– im Jahr. Das Abo schliesst du auf einer Zahlungsseite von Stripe ab, unserem Zahlungsanbieter. Wenn du unter 18 bist, brauchst du dafür das Einverständnis deiner Eltern.",
     category: "product",
   },
   {
-    question: "Which devices and platforms does Vocafy work on?",
+    question: "Wie kündige ich mein Vocafy-Abo?",
     answer:
-      "Vocafy is a web app, so it runs in any modern browser on desktop, laptop, tablet and mobile — Windows, macOS, Chromebook, iOS and Android included. There is nothing to install: you simply open the app at app.vocafy.ch and log in. Because your word lists and progress are stored with your account, you can start a study session on your laptop at home and continue on your phone on the bus. This flexibility makes it easy to fit vocabulary practice into small pockets of time throughout the day, which is one of the most effective ways to learn and retain new words.",
-    category: "online-learning",
+      "Du kannst Core jederzeit kündigen. Das geht über das Kundenportal von Stripe, unserem Zahlungsanbieter. Den Link dazu findest du auf vocafy.ch/preise. Dort meldest du dich mit der E-Mail-Adresse an, mit der du bezahlt hast, und beendest das Abo. Du kannst bis zum Ende der Periode weiterlernen, die du schon bezahlt hast; danach wird nichts mehr abgebucht. Beim Monatsabo ist das das Ende des bezahlten Monats, beim Jahresabo das Ende des bezahlten Jahres. Wenn etwas nicht klappt, schreib uns an die E-Mail-Adresse im Impressum.",
+    category: "product",
+  },
+  {
+    question: "Kann ich mit TWINT bezahlen?",
+    answer:
+      "Das zeigt dir die Zahlungsseite. Vocafy nimmt Zahlungen über Stripe entgegen, einen Zahlungsanbieter. Wenn du Core wählst, öffnet sich eine Seite von Stripe, und dort stehen alle Zahlungsarten, die gerade verfügbar sind, zum Beispiel Karten. Ob TWINT dabei ist, können wir hier nicht versprechen. Schau auf der Zahlungsseite nach, bevor du etwas eingibst. Deine vollständigen Kartendaten gehen direkt an Stripe, Vocafy sieht sie nicht. Wenn du noch keine eigene Karte hast, können deine Eltern das Abo für dich abschliessen.",
+    category: "product",
+  },
+  {
+    question: "Brauche ich als Jugendliche oder Jugendlicher die Erlaubnis meiner Eltern?",
+    answer:
+      "Für ein Abo ja. Wenn du unter 18 bist, brauchst du das Einverständnis deiner Eltern, bevor du Core abschliesst. Am einfachsten zeigst du ihnen vocafy.ch/eltern und die Preise und schliesst das Abo zusammen mit ihnen ab. Für die 14 Tage Test brauchst du keine Zahlungsdaten. Ein Konto zum Lernen kannst du auch als Jugendliche oder Jugendlicher anlegen; wir möchten, dass deine Eltern davon wissen. Eltern können uns bei Fragen jederzeit schreiben. Die E-Mail-Adresse steht im Impressum.",
+    category: "product",
+  },
+  {
+    question: "Für wen ist Vocafy Pro?",
+    answer:
+      "Pro ist in Arbeit und kann noch nicht gekauft werden. Geplant ist ein Preis von CHF 7.90 im Monat. Was Pro genau enthalten wird, steht noch nicht fest, darum versprechen wir hier nichts. Für das Lernen mit deinen Listen brauchst du Pro nicht: Core enthält alles, was Vocafy heute kann, also eigene Listen, Study mit Nachtippen, Test, Match und den Fortschritt pro Wort. Sobald Pro bereit ist, steht es auf vocafy.ch/preise. Wer Core hat, entscheidet dann selbst, ob er wechseln will.",
+    category: "product",
+  },
+  {
+    question: "Brauche ich ein Konto für Vocafy?",
+    answer:
+      "Ohne Konto kannst du die Listen in Vocafy ansehen und damit lernen, aber dein Fortschritt wird nicht gespeichert: Jede Runde beginnt wieder so, als hättest du noch kein Wort gelernt. Mit einem Konto speichert Vocafy für jedes Wort, wie es steht, und du kannst eigene Listen anlegen, bearbeiten und zusammenlegen. Für das Konto gibst du einen Namen, einen Benutzernamen, eine E-Mail-Adresse und ein Passwort an. Dein Benutzername steht bei den Listen, die du erstellst, und ist für andere sichtbar. Wähl darum einen Benutzernamen, der nicht dein voller Name ist.",
+    category: "product",
+  },
+  {
+    question: "Wo liegen meine Daten?",
+    answer:
+      "Die Daten von Vocafy liegen auf einem Server von Hetzner in Deutschland. Dazu gehören dein Konto (Name, Benutzername, E-Mail-Adresse, Passwort), deine Wortlisten und dein Fortschritt pro Wort. Bezahlt wird über Stripe: Deine Zahlungsdaten gibst du direkt bei Stripe ein, und Stripe bearbeitet sie nach eigenen Regeln. Wortlisten sind in Vocafy für alle sichtbar, zusammen mit dem Benutzernamen der Person, die sie erstellt hat. Schreib darum nichts Persönliches in eine Liste. Wenn du dein Konto löschen lassen willst, schreib uns. Alles Weitere steht in der Datenschutzerklärung.",
+    category: "product",
+  },
+  {
+    question: "Kann ich Ideen für Vocafy vorschlagen?",
+    answer:
+      "Ja, gern. Vocafy wird von Kevin Schmid entwickelt, der die App als Schüler für sich selbst gebaut hat. Viele Funktionen sind aus eigenen Problemen beim Lernen entstanden, zum Beispiel das Nachtippen nach einem Fehler und der Knopf «Despite Correct». Wenn dir ein Modus fehlt, etwas nicht funktioniert oder du eine Idee für den Unterricht hast, schreib eine E-Mail an die Adresse im Impressum. Wann ein Vorschlag umgesetzt wird, können wir nicht versprechen. Am meisten helfen Ideen von Leuten, die mit Vocafy für ihre Tests lernen.",
+    category: "product",
   },
 
-  // ── Vocabulary learning ──────────────────────────────────────────────────
+  // ── App, Geräte, Sprache ─────────────────────────────────────────────────
   {
-    question: "How do I learn vocabulary effectively with Vocafy?",
+    question: "Gibt es Vocafy als App?",
     answer:
-      "Start by creating or choosing a word list, then practise it with Vocafy's learning modes — Cards, Learn by typing, Test mode and Multiple Choice. The most effective approach is to study in short, frequent sessions rather than one long cram. Vocafy's learn-and-correct flow repeats the words you get wrong, which forces active recall and strengthens memory far more than re-reading. Aim for 10–15 minutes a day, review older lists regularly so spaced repetition can do its work, and use the typing mode for words you need to spell. Tracking your progress helps you focus your time on the words that still need attention.",
-    category: "vocabulary-learning",
-  },
-  {
-    question: "What is active recall and why does it help vocabulary learning?",
-    answer:
-      "Active recall is the practice of retrieving information from memory instead of simply reviewing it. When you try to remember a word's meaning before checking the answer, your brain strengthens the neural pathway to that word, making it easier to recall next time. Decades of learning research show active recall is one of the most powerful study techniques available. Vocafy is built around it: every learning and testing mode asks you to produce the answer — by typing, choosing or recalling — rather than passively reading. This is why studying with Vocafy feels more effortful than re-reading a list, and also why it leads to much stronger long-term retention.",
-    category: "study-techniques",
-  },
-  {
-    question: "How does repetition and spaced repetition work in Vocafy?",
-    answer:
-      "Repetition moves words from short-term to long-term memory, and spaced repetition makes that process efficient by reviewing words at increasing intervals. In Vocafy, the learn-and-correct flow brings back the words you answer incorrectly within the same session so you get extra practice exactly where you need it. By returning to your word lists across several days rather than cramming once, you let the spacing effect strengthen each word a little more each time. The result is that you spend less total time studying while remembering more. For best results, revisit a list a day later, then a few days later, then a week later.",
-    category: "study-techniques",
-  },
-  {
-    question: "How long does it take to learn a vocabulary list?",
-    answer:
-      "It depends on the length of the list and how familiar the words already are, but most students can learn a list of 20–30 words in two or three short sessions spread over a few days. Trying to memorise everything in one sitting feels productive but rarely sticks. A more reliable plan is to do a first pass with Cards or Multiple Choice to get familiar, switch to typing for the words you find hard, and then run a Test the next day to check retention. Vocafy's progress tracking shows which words are secure and which need another round, so you always know when a list is truly learned.",
-    category: "vocabulary-learning",
-  },
-  {
-    question: "Can I track my vocabulary learning progress?",
-    answer:
-      "Yes. Vocafy tracks your progress on every word list so you can see which words you have mastered and which still need work. This turns vague studying into a clear, measurable goal: instead of guessing whether you are ready for a test, you can look at your progress and know. Progress tracking also keeps motivation high, because watching the number of mastered words climb is genuinely satisfying. Practically, it lets you focus your limited study time on the words that are not yet secure rather than wasting effort on words you already know — one of the biggest efficiency gains in vocabulary learning.",
-    category: "vocabulary-learning",
-  },
-
-  // ── Vocabulary practice & tests ──────────────────────────────────────────
-  {
-    question: "What learning and practice modes does Vocafy include?",
-    answer:
-      "Vocafy includes several practice modes so you can match how you study to how you will be tested. Cards let you flip through terms and translations for quick familiarisation. Learn by typing asks you to spell the answer, which is ideal for words you need to write correctly. Multiple Choice builds recognition and is great for a first pass on new words. Test mode simulates an exam by checking a whole list at once without hints. More modes such as Assign, Memory and Gravity are planned. Switching between modes keeps practice varied and engaging, and using typing and testing in particular drives the active recall that makes vocabulary stick.",
-    category: "vocabulary-practice",
-  },
-  {
-    question: "How does the vocabulary test mode work?",
-    answer:
-      "Vocafy's test mode runs through a whole word list and checks your answers without giving hints, simulating the conditions of a real vocabulary test. You produce each answer from memory, and at the end you see what you got right and wrong so you know exactly where to focus. This is far more useful than re-reading, because a test is itself a powerful form of active recall — the act of being tested strengthens memory, a phenomenon researchers call the testing effect. Use test mode a day or two before an exam to confirm you are ready, then revisit any words you missed with the typing or cards mode.",
-    category: "vocabulary-tests",
-  },
-  {
-    question: "Can I use Vocafy as a vocabulary quiz?",
-    answer:
-      "Yes. Multiple Choice and Test mode both work well as a vocabulary quiz. Multiple Choice gives you options to choose from, which is great for quick self-checks and for building recognition of new words. Test mode is stricter and asks you to recall the full answer, which better reflects a written exam. Because you can quiz yourself on any word list at any time, Vocafy makes self-assessment effortless — there is no need to find a partner or print worksheets. Regular low-stakes quizzing is one of the best-evidenced study techniques there is, and doing it inside Vocafy means every quiz also reinforces the words you are still learning.",
-    category: "vocabulary-tests",
-  },
-  {
-    question: "Are there vocabulary exercises for self-assessment?",
-    answer:
-      "Vocafy's learning modes double as vocabulary exercises you can use for self-assessment. After studying a list, run a Test or a Multiple Choice round to measure how much you actually remember, then check your progress to see which words are secure. Because the exercises are generated from your own word lists, they always match exactly what you need to learn — whether that is exam vocabulary, a language course chapter or technical terms for a subject. Self-assessment like this removes guesswork: you find your weak spots before a teacher or an exam does, and you can close those gaps with another focused round of practice.",
-    category: "vocabulary-practice",
-  },
-  {
-    question: "Can I take an online vocabulary test for free?",
-    answer:
-      "Yes. With a free Vocafy account you can take an online vocabulary test on any word list, as often as you like, at no cost. Just open a list and start Test mode — Vocafy checks your answers and shows your results immediately. Because the tests are built from your own lists, you can test yourself on exactly the vocabulary you need, whether for school, language learning or exam prep. Testing online has a real advantage over paper: results are instant, the words you miss are tracked automatically, and you can retake the test the next day to confirm the new words have stuck.",
-    category: "vocabulary-tests",
-  },
-  {
-    question: "How does Vocafy improve knowledge retention?",
-    answer:
-      "Vocafy improves retention by combining three evidence-based techniques: active recall, spaced repetition and testing. Every mode asks you to retrieve answers rather than re-read them, which strengthens memory. The learn-and-correct flow repeats the words you miss, and returning to lists across multiple days spaces your practice for durable learning. Test mode adds the testing effect, where being assessed itself improves recall. Progress tracking ties it together by directing your effort toward the words that are not yet secure. Compared with highlighting or re-reading a list — which feel productive but fade quickly — this approach keeps far more vocabulary in your long-term memory for exams and real use.",
-    category: "study-techniques",
-  },
-
-  // ── Flashcards ───────────────────────────────────────────────────────────
-  {
-    question: "Does Vocafy have flashcards?",
-    answer:
-      "Yes. Vocafy's Cards mode is a digital flashcard system: you see a term, try to recall its translation or meaning, then flip to check. Digital flashcards have several advantages over paper ones — they are always with you on your phone, they never get lost, and Vocafy automatically tracks which cards you find difficult so you can focus on them. Flashcards are excellent for the first stage of learning new vocabulary, when you are building initial familiarity. Once the words feel familiar, switching to typing or test mode pushes you into stronger active recall, which is what ultimately moves the vocabulary into long-term memory.",
-    category: "flashcards",
-  },
-  {
-    question: "Are digital flashcards better than paper flashcards?",
-    answer:
-      "Both work, but digital flashcards in Vocafy offer practical advantages. They are always available on any device, so you can review during small gaps in your day. They cannot be lost or left at home, and you never spend time writing them out. Most importantly, Vocafy tracks your performance on each card and brings back the ones you struggle with, something paper cards cannot do on their own. Paper flashcards do have a small benefit — the act of writing can aid memory — so some students like to make a few by hand for the hardest words. For most vocabulary learning, though, digital cards are faster, more convenient and easier to keep reviewing consistently.",
-    category: "flashcards",
-  },
-
-  // ── Word lists & language learning ───────────────────────────────────────
-  {
-    question: "Can anybody create a word list?",
-    answer:
-      "Yes — anybody with a free account can create new word lists tailored to their own learning needs. You add each term together with its translation or definition, give the list a name, and start studying immediately. You can also share your lists with friends or the wider community, and learn from lists other users have already made. This flexibility means Vocafy fits any subject: language vocabulary, exam terms, technical definitions or anything else you need to memorise. Creating your own list is also a learning step in itself, because deciding what to include and typing it out gives you a first, useful exposure to the material.",
-    category: "language-learning",
-  },
-  {
-    question: "Which languages can I learn vocabulary in?",
-    answer:
-      "Vocafy works with any language pair you add to a word list, so you are not limited to a fixed set of languages. It is commonly used for English, German and French vocabulary, but because you enter the term and its translation yourself, you can study Spanish, Italian, Latin or any other language just as easily. You can even use it for non-language vocabulary, such as biology terms or legal definitions, by treating the definition as the translation. This openness makes Vocafy a single home for all your vocabulary learning, whatever subjects or languages you are studying this term.",
-    category: "language-learning",
-  },
-  {
-    question: "Is Vocafy a good language learning platform?",
-    answer:
-      "Vocafy focuses on the vocabulary side of language learning, and it does that part very well. Building a strong vocabulary is one of the biggest factors in understanding and being understood in a new language, and Vocafy gives you the tools to do it efficiently: custom word lists, active-recall practice modes, testing and progress tracking. It pairs naturally with a grammar course or a class — you bring the vocabulary from your lessons into Vocafy and drill it until it sticks. If your goal is to expand and retain the words you need in another language, Vocafy is a focused, effective language learning tool for students.",
-    category: "language-learning",
-  },
-  {
-    question: "Can I share word lists with classmates or friends?",
-    answer:
-      "Yes. Vocafy lets you share the word lists you create with friends and classmates, and learn from lists made by other users. This is especially useful for a class studying the same material: one person can build the list and everyone can practise from it, saving time and making sure you are all learning the same vocabulary. Studying shared lists also adds a little friendly accountability, which helps you keep a consistent routine. Because lists live in your account, a list a classmate shares with you is always available across your devices, ready whenever you have a few minutes to practise.",
-    category: "language-learning",
-  },
-
-  // ── Exam preparation & study techniques ──────────────────────────────────
-  {
-    question: "Can Vocafy help me prepare vocabulary for a test or exam?",
-    answer:
-      "Yes — Vocafy is built for exam preparation. Create a word list from your class material or textbook, drill it with the learning modes, and use Test mode to check yourself under exam-like conditions. Progress tracking shows which words are secure and which still need work, so you can target your revision in the days before the exam. The most reliable approach is to start early and study in short daily sessions rather than cramming the night before; spaced practice dramatically improves how much you remember on test day. Run a final Test the day before to confirm you are ready and to catch any last weak spots.",
-    category: "exam-preparation",
-  },
-  {
-    question: "What is the best way to revise vocabulary before an exam?",
-    answer:
-      "The best way to revise vocabulary is to combine spaced repetition with active testing rather than re-reading your list. Begin a week or more before the exam and study in short daily sessions; spacing your practice across days helps far more than one long cram. Use Vocafy's typing and test modes so you are recalling words from memory, not just recognising them, and let the learn-and-correct flow give extra practice on the words you miss. Check your progress to focus on weak words, and do a full Test the day before to confirm readiness. This approach takes less total time than cramming and leaves you far more confident on exam day.",
-    category: "exam-preparation",
-  },
-  {
-    question: "How can students study more productively?",
-    answer:
-      "Productive studying is less about hours and more about technique. The biggest wins come from active recall (testing yourself rather than re-reading), spaced repetition (spreading practice across days), and focusing effort on what you do not yet know. Short, regular sessions beat marathon cramming, and removing distractions makes the time you do spend count. Vocafy supports all of this: it turns your word lists into recall-based practice, repeats the words you miss, and tracks progress so you target weak spots. Set a small daily goal — even ten minutes — and study a little every day. Consistency plus the right techniques is how students learn more in less time.",
-    category: "study-techniques",
-  },
-  {
-    question: "How many words should I learn per day?",
-    answer:
-      "For most students, learning between 10 and 20 new words a day is a sustainable, effective target. Smaller daily batches are easier to absorb than large cramming sessions, and reviewing them over several days lets spaced repetition lock them in. The right number depends on the difficulty of the words and how much time you have, so it is fine to adjust. What matters more than the exact figure is consistency: a steady 15 words a day, reviewed regularly, will build a large vocabulary over a term. Vocafy makes this easy by letting you study short lists in a few minutes and tracking which words still need attention.",
-    category: "vocabulary-learning",
-  },
-  {
-    question: "Why is learning online with Vocafy better than a paper vocabulary list?",
-    answer:
-      "A paper list can only be read; Vocafy turns the same words into interactive practice that actually builds memory. Online, Vocafy can test you, tell you instantly whether you are right, repeat the words you miss, and track your progress so you know what to study next — none of which a paper list can do. It is also always with you on your phone, so you can practise in spare moments instead of needing your notebook. Paper has its place for quick note-taking, but for the repeated, recall-based practice that makes vocabulary stick, an online tool like Vocafy is both more effective and more convenient.",
+      "Nicht im App Store und nicht bei Google Play. Vocafy ist eine Web-App und läuft im Browser auf Handy, Tablet und Computer. Du öffnest app.vocafy.ch, meldest dich an und lernst. Installieren musst du nichts. Wenn du Vocafy wie eine App starten willst, legst du die Seite auf den Home-Bildschirm: Auf dem iPhone geht das in Safari über «Teilen» und «Zum Home-Bildschirm», auf Android über das Menü des Browsers. Dein Fortschritt hängt an deinem Konto, so kannst du am Computer anfangen und am Handy weitermachen.",
     category: "online-learning",
   },
   {
-    question: "Can I propose ideas or new learning methods?",
+    question: "In welcher Sprache ist Vocafy?",
     answer:
-      "Absolutely. Vocafy is actively developed and we genuinely welcome ideas and feedback from the people who use it. If there is a learning mode you would love to see, a feature that would make studying easier, or something that is not working the way you expect, reach out through our support channels and let us know. Several planned modes — such as Assign, Memory and Gravity — come directly from thinking about how students want to practise. Your suggestions help shape what we build next, so if you have a thought about how to make vocabulary learning better, we would like to hear it.",
-    category: "product",
+      "Die Oberfläche der App ist auf Englisch. Die Knöpfe heissen zum Beispiel «Study», «Test», «Match» oder «Despite Correct». Mit Schulenglisch kommst du gut zurecht, aber du solltest es vorher wissen. Die Website vocafy.ch mit Preisen, Fragen und Blog ist auf Deutsch. Deine Wortlisten schreibst du selbst, darum kannst du damit jede Sprache lernen: Englisch, Französisch, Italienisch, Latein oder Fachwörter aus anderen Fächern. Beim Abfragen zählen Akzente sowie Gross- und Kleinschreibung.",
+    category: "online-learning",
+  },
+  {
+    question: "Warum online lernen statt mit einer Papierliste?",
+    answer:
+      "Eine Papierliste kannst du lesen oder abdecken. Ob deine Antwort stimmt, prüfst du selbst, und dabei übersieht man leicht einen fehlenden Buchstaben. Vocafy prüft jede Antwort Zeichen für Zeichen, färbt falsche Buchstaben rot und lässt dich das Wort richtig nachtippen. Es merkt sich, welche Wörter noch nicht sitzen, und bringt sie in der nächsten Runde vor die Wörter, die du schon kannst. Und du hast die Liste auf dem Handy dabei, im Bus oder in der Pause. Papier bleibt gut zum ersten Abschreiben, denn dabei siehst du jedes Wort einmal bewusst an.",
+    category: "online-learning",
+  },
+
+  // ── Vokabeln lernen ──────────────────────────────────────────────────────
+  {
+    question: "Wie lerne ich mit Vocafy Vokabeln?",
+    answer:
+      "Leg zuerst eine Liste an: Tipp die Wörter ab oder füg sie als Text ein, eine Zeile das Wort, die nächste die Übersetzung. Starte dann den Modus Study. Vorher wählst du, ob das Wort oder die Übersetzung gezeigt wird und ob die Reihenfolge gemischt ist. Du tippst jede Antwort aus dem Kopf. Bei einem Fehler tippst du das Wort richtig nach. Nach 8 Wörtern ist eine Runde fertig, und du siehst, was noch falsch ist. Mach so lange Runden, bis alles sitzt, und frag die Liste am nächsten Tag mit dem Test nochmals ab.",
+    category: "vocabulary-learning",
+  },
+  {
+    question: "Was passiert in Vocafy, wenn ich ein Wort falsch tippe?",
+    answer:
+      "Vocafy zeigt dir die richtige Lösung und färbt die Buchstaben rot, die bei dir falsch waren. Dann tippst du das Wort richtig nach. Erst danach kommt das nächste Wort. Das Nachtippen zählt nicht als richtige Antwort, das Wort gilt also weiter als Fehler und kommt in einer späteren Runde wieder. Im normalen Modus muss es in zwei Runden richtig kommen, bis es wieder als gelernt gilt. War deine Antwort eigentlich richtig, etwa ein Synonym, das anders in der Liste steht, drückst du «Despite Correct». Dann wird der Fehler zurückgenommen.",
+    category: "vocabulary-learning",
+  },
+  {
+    question: "Wie lange dauert es, eine Vokabelliste zu lernen?",
+    answer:
+      "Das hängt von der Länge der Liste ab und davon, wie viele Wörter du schon kennst. Eine Regel hilft: Plane mindestens zwei Tage ein. Am ersten Tag lernst du die Liste in Runden von 8 Wörtern, bis jedes Wort einmal ohne Fehler kam. Am zweiten Tag fragst du sie mit einem Test ab und lernst nur die Fehler nach. Was nach einer Nacht noch da ist, hast du nicht bloss kurz im Kopf. In Vocafy siehst du an den Symbolen neben jedem Wort, wie weit du bist: Zwei grüne Haken heissen, dass ein Wort mindestens zweimal in Folge richtig war.",
+    category: "vocabulary-learning",
+  },
+  {
+    question: "Wie sehe ich in Vocafy meinen Fortschritt?",
+    answer:
+      "In jeder Wortliste steht neben jedem Wort ein Symbol. Zwei rote Kreuze oder ein rotes Kreuz zeigen Wörter, die du falsch hattest. Eine Null heisst, dass du das Wort noch nicht gelernt hast. Ein grüner Haken heisst einmal richtig, zwei grüne Haken heissen mindestens zweimal in Folge richtig. Mit den Filtern «Neg», «Pos» und «N.l.» siehst du nur die falschen, die richtigen oder die noch nicht gelernten Wörter. Nach jeder Runde im Modus Study zeigt Vocafy die Wörter, die noch falsch sind. Gespeichert wird der Fortschritt nur, wenn du angemeldet bist.",
+    category: "vocabulary-learning",
+  },
+  {
+    question: "Wie viele neue Wörter sollte ich pro Tag lernen?",
+    answer:
+      "Weniger, als du denkst, dafür jeden Tag. Lieber eine Runde mit 8 neuen Wörtern am Tag und die Wörter von gestern kurz wiederholen, als am Wochenende eine ganze Liste auf einmal. Neue Wörter brauchen mehrere Wiederholungen an verschiedenen Tagen, bis sie sitzen. Wenn die Wörter von gestern am nächsten Tag weg sind, nimm weniger neue und wiederhole mehr. Wenn sie sitzen, darfst du mehr nehmen. Für einen Test mit fester Liste rechnest du rückwärts: Teil die Liste auf die Tage bis zum Test auf und lass den letzten Tag für die Wiederholung frei.",
+    category: "vocabulary-learning",
+  },
+
+  // ── Lerntechniken ────────────────────────────────────────────────────────
+  {
+    question: "Was ist aktives Abrufen beim Vokabeln lernen?",
+    answer:
+      "Aktives Abrufen heisst, dass du ein Wort aus dem Gedächtnis holst, bevor du die Lösung siehst. Du deckst die Übersetzung ab, schreibst das Wort und prüfst erst dann. Das ist anstrengender als Lesen, und genau darum wirkt es: Jedes Abrufen macht den Weg zum Wort kürzer. Dass Abfragen besser hält als wiederholtes Lesen, gehört zu den am besten belegten Ergebnissen der Lernforschung. In Vocafy tippst du die Antwort in Study und Test selbst, in Match wählst du sie aus. Die Lösung siehst du immer erst nach deinem Versuch.",
+    category: "study-techniques",
+  },
+  {
+    question: "Wiederholt Vocafy die Wörter nach einem Zeitplan?",
+    answer:
+      "Nein, nicht über mehrere Tage. Vocafy führt für jedes Wort eine Punktzahl. Ein richtiges Wort steigt, ein falsches fällt ins Minus. Daraus baut Vocafy die nächste Runde: Neue und falsche Wörter kommen vor denen, die schon sitzen. Das ist kein Spaced Repetition, denn Vocafy merkt sich nicht, wann du ein Wort zuletzt gesehen hast, und plant keine Wiederholung auf einen bestimmten Tag. Den Abstand machst du selbst: Komm an mehreren Tagen zurück und frag die Liste wieder ab. Lernen mit Abständen hält länger als eine lange Einheit am Stück.",
+    category: "study-techniques",
+  },
+  {
+    question: "Hilft Schlaf beim Vokabeln lernen?",
+    answer:
+      "Ja. Im Schlaf festigt das Gehirn, was du am Tag gelernt hast. Darum lohnt es sich, am Abend eine kurze Runde zu machen und am Morgen zu prüfen, was noch da ist. Eine Nacht durchzulernen schadet dagegen: Du bist im Test müde, und das Gelernte hat keine Zeit, sich zu setzen. Wenn der Test morgen ist, hör rechtzeitig auf und geh schlafen. Eine kurze Abfrage am Morgen bringt mehr als eine zusätzliche Stunde in der Nacht. Wer an mehreren Tagen lernt, hat mehrere Nächte dazwischen und damit den grössten Vorteil.",
+    category: "study-techniques",
+  },
+
+  // ── Übungsmodi und Listen ────────────────────────────────────────────────
+  {
+    question: "Welche Lernmodi hat Vocafy?",
+    answer:
+      "Vocafy hat drei Modi, die fertig sind. Study ist der Lernmodus: Du tippst die Antwort, bei Fehlern tippst du das Wort richtig nach, und eine Runde hat 8 Wörter. Test fragt eine zufällige Auswahl aus deiner Liste ab und zeigt am Ende, wie viel Prozent richtig waren. Match ist ein Zuordnen-Spiel: Du wählst aus mehreren Antworten die richtige Übersetzung. Nur Study speichert deinen Fortschritt pro Wort. Karteikarten, Memory und Gravity gibt es erst als Prototypen. Sie sind noch nicht fertig, darum zählen wir sie nicht zu dem, was Vocafy heute kann.",
+    category: "vocabulary-practice",
+  },
+  {
+    question: "Wie erstelle oder importiere ich eine Wortliste?",
+    answer:
+      "Melde dich an und leg eine neue Liste an («Create new Wordlist»). Gib ihr einen Titel und füll die Karten aus: Begriff («Term») und Übersetzung («Definition»). Schneller geht es mit dem Import: Du fügst Text ein, in dem sich die Zeilen abwechseln, zuerst das Wort, in der nächsten Zeile die Übersetzung. Leere Zeilen werden übersprungen, und vor dem Speichern siehst du eine Vorschau. Text, der mit Tabulator oder Semikolon getrennt ist, erkennt der Import nicht. Fertige Listen kannst du später bearbeiten, mit anderen Listen zusammenlegen oder ausdrucken.",
+    category: "vocabulary-practice",
+  },
+
+  // ── Vokabeltests ─────────────────────────────────────────────────────────
+  {
+    question: "Wie funktioniert der Test-Modus in Vocafy?",
+    answer:
+      "Im Test zieht Vocafy eine zufällige Auswahl von Wörtern aus deiner Liste. Vorher wählst du, ob das Wort oder die Übersetzung gezeigt wird. Du tippst alle Antworten ohne Hinweise und lässt am Schluss mit «Correct test» korrigieren. Dann siehst du, wie viel Prozent richtig waren, und unter jeder falschen Antwort die Lösung. Der Test vergleicht genau: Gross- und Kleinschreibung zählen, und auch ein Leerzeichen am Ende macht eine Antwort falsch. Das Ergebnis wird nicht gespeichert, schreib es dir also auf. Die Fehler lernst du danach im Modus Study nach.",
+    category: "vocabulary-tests",
+  },
+  {
+    question: "Wie kann ich Vokabeln abfragen, wenn niemand mich abfragt?",
+    answer:
+      "Du brauchst niemanden, der das Heft hält. Auf Papier deckst du die Übersetzung mit einem Blatt ab, schreibst die Antwort und prüfst erst danach. Oder du lässt Vocafy abfragen: Im Test tippst du die Antworten, und Vocafy vergleicht jede genau mit der Lösung. Das ist strenger als jemand am Küchentisch, der «ungefähr richtig» gelten lässt. Frag in der Richtung ab, in der der Test fragt, und misch die Reihenfolge. Was falsch war, lernst du im Modus Study in Runden von 8 Wörtern nach und fragst es später nochmals ab.",
+    category: "vocabulary-tests",
+  },
+
+  // ── Karteikarten ─────────────────────────────────────────────────────────
+  {
+    question: "Hat Vocafy Karteikarten?",
+    answer:
+      "Es gibt einen Karteikarten-Modus, aber erst als Prototyp. Er ist auf der Seite der Wortliste nicht verlinkt und noch nicht fertig. Das Kernstück von Vocafy ist der Modus Study: Statt eine Karte umzudrehen und dir selbst zu glauben, dass du das Wort gewusst hast, tippst du die Antwort, und Vocafy prüft sie. Das ist strenger als Karteikarten, weil auch die Schreibweise zählt. Wenn du Karteikarten magst, kannst du sie für den ersten Durchgang auf Papier schreiben und die Liste danach mit Vocafy abfragen.",
+    category: "flashcards",
+  },
+  {
+    question: "Sind digitale Karteikarten besser als Karteikarten aus Papier?",
+    answer:
+      "Beides funktioniert, wenn du dich dabei abfragst. Papier hat einen Vorteil: Wer Karten von Hand schreibt, beschäftigt sich schon beim Schreiben mit jedem Wort. Digital hat andere Vorteile: Du hast die Liste immer auf dem Handy dabei, sie geht nicht verloren, und die App prüft die Antwort statt du selbst. Bei Papierkarten ist die Versuchung gross, ein Wort als gewusst zu zählen, das du nur ungefähr wusstest. Eine gute Mischung: Schreib die Wörter einmal von Hand ab und frag sie dann digital ab, bis jede Schreibweise stimmt.",
+    category: "flashcards",
+  },
+
+  // ── Sprachen und Listen teilen ───────────────────────────────────────────
+  {
+    question: "Welche Sprachen kann ich mit Vocafy lernen?",
+    answer:
+      "Jede Sprache, denn du schreibst deine Listen selbst. Gedacht ist Vocafy vor allem für Englisch und Französisch in der Schule, es geht aber genauso mit Italienisch, Spanisch, Latein oder mit Fachwörtern aus Bio oder Geschichte. Vocafy prüft jede Antwort genau: Akzente sowie Gross- und Kleinschreibung zählen. «ecole» ohne Akzent ist falsch, und «house» ist nicht dasselbe wie «House». Wichtig ist, dass in jedem Eintrag nur eine Lösung steht, denn Vocafy vergleicht die ganze Antwort. Die Oberfläche der App selbst ist auf Englisch.",
+    category: "language-learning",
+  },
+  {
+    question: "Kann ich Wortlisten mit meiner Klasse teilen?",
+    answer:
+      "Ja. Auf der Seite einer Liste kopierst du mit «Copy Link» den Link und schickst ihn in den Klassenchat. Wer den Link öffnet, kann die Liste ansehen und damit lernen. Wer angemeldet ist, speichert dabei den eigenen Fortschritt. So muss nur eine Person die Liste abtippen. Beachte: Alle Listen in Vocafy sind öffentlich. Man findet sie auch ohne Link über die Suche, zusammen mit dem Benutzernamen der Person, die sie erstellt hat. Schreib darum nichts Persönliches in eine Liste.",
+    category: "language-learning",
+  },
+
+  // ── Prüfungsvorbereitung ─────────────────────────────────────────────────
+  {
+    question: "Wie bereite ich mich auf einen Vokabeltest vor?",
+    answer:
+      "Fang zwei bis drei Tage vorher an. Am ersten Tag legst du die Liste an und lernst sie in Runden von 8 Wörtern, bis jedes Wort einmal ohne Fehler kam. Am zweiten Tag machst du zuerst einen Test über die ganze Liste und lernst nur die Fehler nach. Am letzten Abend machst du nochmals einen Test, lernst die letzten Fehler und gehst früh schlafen. Frag immer in der Richtung ab, in der die Lehrperson fragt, und achte auf die Schreibweise. So siehst du schon vor dem Test, welche Wörter noch fehlen.",
+    category: "exam-preparation",
+  },
+  {
+    question: "Was mache ich, wenn der Vokabeltest schon morgen ist?",
+    answer:
+      "Dann zählt ein fester Ablauf. Mach zuerst einen Test über die ganze Liste, damit du weisst, was du schon kannst. Lern danach nur die Fehler, in Runden von 8 Wörtern, und tipp jeden Fehler richtig nach. Mach eine Pause, dann nochmals einen Test über alles. Hör auf, bevor du völlig müde bist, denn Schlaf hilft dem Gedächtnis, das Gelernte festzuhalten. Am Morgen reicht ein kurzer Test über die Wörter, die am Abend am längsten gedauert haben. Ein Abend ersetzt keine drei Tage, aber so holst du das meiste heraus.",
+    category: "exam-preparation",
   },
 ]
 

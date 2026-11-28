@@ -1,10 +1,11 @@
 /**
- * Content for the SEO landing pages (/vocabulary-learning, /vocabulary-test,
- * /language-learning). Reuses the blog Block model and pulls FAQ subsets from
- * the shared FAQ source so the FAQPage schema stays consistent site-wide.
+ * Content for the SEO landing pages (/vokabeln-lernen, /vokabeltest,
+ * /sprachen-lernen, /quizlet-alternative). Reuses the blog Block model and pulls FAQ
+ * subsets from the shared FAQ source so the FAQPage schema stays consistent site-wide.
  *
- * Landing pages are intentionally concise (~500–800 words) and scannable;
- * the long-form content lives in the blog.
+ * Landing pages are concise (~500–800 words) and scannable; the long-form content
+ * lives in the blog. Every product statement is checked against the app as it is
+ * today (Vocafy 3.0); prices come from lib/billing.ts, other numbers from lib/facts.ts.
  */
 import type { Block } from "./blog"
 import type { FaqCategory } from "./faqs"
@@ -34,281 +35,470 @@ export interface LandingPage {
 }
 
 export const landingPagesContent: LandingPage[] = [
-  // ── /vocabulary-learning ─────────────────────────────────────────────────
+  // ── /vokabeln-lernen ─────────────────────────────────────────────────────
   {
     slug: "vocabulary-learning",
     path: routes.vocabularyLearning,
-    eyebrow: "Vocabulary Learning",
-    h1: "Vocabulary learning, made effective",
-    lead: "Learn vocabulary online with a free vocabulary trainer built around how memory works — active recall, spaced repetition and progress tracking.",
-    metaTitle: "Vocabulary Learning — Learn Vocabulary Online with Vocafy",
+    eyebrow: "Vokabeln lernen",
+    h1: "Vokabeln lernen, die im Test noch da sind",
+    lead: "Vokabeln bleiben, wenn du sie aus dem Kopf holst statt sie zu lesen. Tipp jedes Wort selbst, tipp Fehler sofort richtig nach und lern in kleinen Runden an mehreren Tagen.",
+    metaTitle: "Vokabeln lernen: so hält die Liste bis zum Test",
     description:
-      "Vocabulary learning that works: learn vocabulary online with Vocafy's free vocabulary trainer using active recall, spaced repetition and progress tracking.",
-    keywords: ["vocabulary learning", "learn vocabulary online", "vocabulary trainer", "learn vocabulary"],
+      "Vokabeln lernen mit Abfragen statt Lesen: Wort tippen, Fehler richtig nachtippen, Runden mit 8 Wörtern. So hält deine Liste bis zum Test.",
+    keywords: ["Vokabeln lernen", "Vokabeln lernen online", "Vokabeltrainer", "Vokabeln üben", "Wörter lernen"],
     intro: [
       {
         type: "p",
-        text: "Words learned in an evening are usually gone by the weekend. The fix isn't talent — it's method. Vocafy is a free vocabulary trainer that helps you learn vocabulary online using the techniques that actually make words stick.",
+        text: "Kurz gesagt: Deck die Übersetzung ab, schreib das Wort aus dem Kopf und prüf erst dann. Was falsch war, schreibst du sofort richtig hin. Lern in Runden von 8 Wörtern statt die ganze Liste auf einmal, und frag die Liste an zwei, drei Tagen vor dem Test wieder ab. Vocafy ist ein Vokabeltrainer, der genau nach diesem Ablauf gebaut ist.",
       },
     ],
     sections: [
       {
-        id: "what-is-vocabulary-learning",
-        heading: "What is effective vocabulary learning?",
+        id: "warum-lesen-nicht-reicht",
+        heading: "Warum Durchlesen nicht reicht",
         blocks: [
           {
             type: "p",
-            text: "Effective vocabulary learning means moving words from short-term familiarity into reliable recall. Recognising a word on a page isn't the same as producing it in a test. Real learning happens when you retrieve a word from memory, again and again, until it becomes automatic — which is why re-reading and highlighting rarely last.",
+            text: "Wenn du eine Liste fünfmal durchliest, kommen dir die Wörter bekannt vor. Im Test musst du sie aber selbst hinschreiben, mit der richtigen Schreibweise. Wiedererkennen und Hinschreiben sind zwei verschiedene Dinge. Darum fühlt sich Lesen gut an und bringt im Test wenig.",
+          },
+          {
+            type: "p",
+            text: "Was hilft, ist Abrufen: Du versuchst, das Wort aus dem Gedächtnis zu holen, bevor du die Lösung siehst. Das ist anstrengender. Genau diese Anstrengung sorgt dafür, dass das Wort beim nächsten Mal schneller kommt. Auch ein falscher Versuch hilft, wenn du danach die Lösung siehst und das Wort richtig schreibst.",
           },
         ],
       },
       {
-        id: "how-vocafy-helps",
-        heading: "How Vocafy helps you learn vocabulary",
+        id: "so-lernst-du-eine-liste",
+        heading: "So lernst du eine Liste in Runden",
         blocks: [
           {
             type: "p",
-            text: "Vocafy turns any word list into active, recall-based practice. Add your terms and translations, then learn them through modes that ask you to produce the answer, not just read it:",
+            text: "Eine lange Liste von oben nach unten zu lernen, ist zu viel auf einmal. Beim letzten Wort ist das erste schon wieder weg. Mit kleinen Runden geht es besser:",
           },
           {
-            type: "ul",
+            type: "ol",
             items: [
-              "Create custom word lists for any subject or language in seconds.",
-              "Practise with Cards, typing, Multiple Choice and Test mode.",
-              "The learn-and-correct flow repeats the words you get wrong.",
-              "Progress tracking shows what's mastered and what to study next.",
+              "Nimm 8 Wörter aufs Mal. Bei 8 Wörtern merkst du sofort, welche noch fehlen.",
+              "Schreib jedes Wort aus dem Kopf. Kein Blick auf die Lösung, bevor du getippt hast.",
+              "Ist ein Wort falsch, schreib es sofort richtig nach. So bleibt die richtige Form hängen und nicht dein Fehler.",
+              "Schau am Ende der Runde, welche Wörter noch falsch sind. Die nimmst du in die nächste Runde mit.",
+              "Hör auf, wenn jedes Wort einmal ohne Fehler kam. Am nächsten Tag fragst du die Liste nochmals ab.",
             ],
           },
         ],
       },
       {
-        id: "the-science",
-        heading: "The science behind it",
+        id: "so-macht-es-vocafy",
+        heading: "So macht es Vocafy",
         blocks: [
           {
             type: "p",
-            text: "Three evidence-based principles do the heavy lifting — and Vocafy applies all three automatically:",
+            text: "Vocafy setzt diese Schritte im Lernmodus Study um. Du siehst ein Wort und tippst die Übersetzung. Ist sie richtig, geht es weiter. Ist sie falsch, zeigt Vocafy die Lösung und färbt die falschen Buchstaben rot. Weiter geht es erst, wenn du das Wort richtig nachgetippt hast. Das Nachtippen zählt nicht als richtige Antwort.",
           },
           {
             type: "ul",
             items: [
-              "Active recall: retrieving a word strengthens the memory far more than reviewing it.",
-              "Spaced repetition: reviewing at growing intervals locks words into long-term memory.",
-              "Progress tracking: focuses your time on weak words instead of ones you already know.",
+              "Eine Runde hat 8 Wörter. Danach siehst du, welche Wörter noch falsch sind.",
+              "Vocafy führt für jedes Wort eine Punktzahl. Neue und falsche Wörter kommen in der nächsten Runde vor denen, die schon sitzen.",
+              "Ein Wort, das du falsch hattest, muss im normalen Modus in zwei Runden richtig kommen, bevor es wieder als gelernt gilt.",
+              "Stimmte deine Antwort eigentlich, zum Beispiel ein Synonym, das in der Liste anders steht, drückst du «Despite Correct». Dann wird der Fehler zurückgenommen.",
+              "Gross- und Kleinschreibung und Akzente zählen. «house» ist nicht «House», «école» nicht «ecole».",
+              "In der Wortliste zeigen Symbole, wie jedes Wort steht: zwei rote Kreuze, ein rotes Kreuz, eine Null, ein grüner Haken oder zwei grüne Haken.",
             ],
           },
         ],
       },
       {
-        id: "who-is-it-for",
-        heading: "Who is it for?",
+        id: "mehrere-tage",
+        heading: "Verteil das Lernen auf mehrere Tage",
         blocks: [
           {
             type: "p",
-            text: "Vocafy is built for students but suits anyone who needs to learn vocabulary efficiently — language learners, exam candidates, and teachers sharing lists with a class. Because you add any term and translation, it works for languages and for subjects like biology or law alike.",
+            text: "Was du an einem Abend lernst, ist am nächsten Tag zum Teil wieder weg. Wenn du die Liste am Tag danach nochmals abfragst, bleibt mehr davon hängen. Plane darum lieber drei kurze Einheiten an drei Tagen als eine lange am Abend vor dem Test. Der Schlaf zwischen den Tagen hilft dem Gedächtnis zusätzlich.",
+          },
+          {
+            type: "p",
+            text: "Vocafy plant diese Tage nicht für dich. Die App merkt sich aber für jedes Wort, wie es steht. Wenn du zurückkommst, fängt die nächste Runde bei den Wörtern an, die noch nicht sitzen.",
           },
         ],
       },
       {
-        id: "getting-started",
-        heading: "Getting started",
+        id: "liste-anlegen",
+        heading: "Deine Liste in Vocafy anlegen",
         blocks: [
           {
             type: "p",
-            text: "Create a free account, build your first word list, and study for ten to fifteen minutes a day. Revisit your lists across the week so spaced repetition can work. For deeper tips, see the blog; to lock words in, try self-testing on the vocabulary test page.",
+            text: "Du tippst die Wörter aus dem Heft oder dem Buch ab oder fügst sie als Text ein: eine Zeile das Wort, die nächste Zeile die Übersetzung. Listen kannst du später bearbeiten, mehrere Listen zu einer zusammenlegen, ausdrucken und per Link mit der Klasse teilen. Für eigene Listen und gespeicherten Fortschritt brauchst du ein Konto. Die Oberfläche der App ist auf Englisch, die Knöpfe heissen also «Study», «Test» und «Match».",
           },
         ],
       },
     ],
-    faqCategories: ["vocabulary-learning", "study-techniques", "product"],
+    faqCategories: ["vocabulary-learning", "study-techniques"],
     related: [
-      { label: "How to Learn Vocabulary Faster", href: `${routes.blog}/how-to-learn-vocabulary-faster` },
-      { label: "10 Proven Vocabulary Learning Techniques", href: `${routes.blog}/vocabulary-learning-techniques` },
-      { label: "Vocabulary Test & Practice", href: routes.vocabularyTest },
-      { label: "Language Learning Platform", href: routes.languageLearning },
+      { label: "Vokabeln schneller lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
+      { label: "Lernmethoden für Vokabeln", href: `${routes.blog}/lernmethoden-vokabeln` },
+      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
+      { label: "Preise", href: routes.pricing },
+      { label: "Wie Vocafy entstanden ist", href: routes.story },
     ],
-    ctaTitle: "Start learning vocabulary for free",
+    ctaTitle: "Lern deine nächste Liste in Runden",
     ctaDescription:
-      "Create your free Vocafy account, build a word list, and put active recall and spaced repetition to work in your first session.",
+      "Leg deine Liste an und mach die erste Runde mit 8 Wörtern. Du testest 14 Tage, ohne Zahlungsdaten anzugeben. Danach kostet Core CHF 2.90 im Monat.",
   },
 
-  // ── /vocabulary-test ──────────────────────────────────────────────────────
+  // ── /vokabeltest ─────────────────────────────────────────────────────────
   {
     slug: "vocabulary-test",
     path: routes.vocabularyTest,
-    eyebrow: "Vocabulary Test & Practice",
-    h1: "Vocabulary test and practice, online and free",
-    lead: "Turn any word list into an online vocabulary test, quiz or set of exercises. Get instant results, find your weak words, and prepare for exams.",
-    metaTitle: "Vocabulary Test — Free Online Vocabulary Practice & Exercises",
+    eyebrow: "Vokabeltest",
+    h1: "Vokabeltest: frag dich selbst ab, bevor es die Lehrperson tut",
+    lead: "Die beste Vorbereitung auf einen Vokabeltest ist ein Vokabeltest. Frag dich so ab, wie die Lehrperson fragt: ohne Hilfe, schriftlich und in der richtigen Richtung.",
+    metaTitle: "Vokabeltest üben: Vokabeln abfragen ohne Partner",
     description:
-      "Take a free online vocabulary test with Vocafy. Practise with quizzes and vocabulary exercises, get instant results, and prepare for exams with self-testing.",
-    keywords: ["vocabulary test", "vocabulary practice", "vocabulary exercises", "online vocabulary test"],
+      "Vokabeltest zu Hause üben: Vokabeln abfragen wie im Test, Fehler finden und gezielt nachlernen. Mit einem Ablauf für den Abend vor dem Test.",
+    keywords: ["Vokabeltest", "Vokabeln abfragen", "Vokabeltest üben", "Vokabeln abfragen online", "Vokabeltest vorbereiten"],
     intro: [
       {
         type: "p",
-        text: "A vocabulary test isn't just a way to measure what you know — it's one of the best ways to learn it. Retrieving a word under test conditions strengthens your memory of it. Vocafy turns any word list into an online vocabulary test, quiz or exercise in seconds, so every check also reinforces what you're learning.",
+        text: "Kurz gesagt: Schreib die Wörter aus dem Kopf hin, in der Richtung, in der der Test fragt, und prüf erst am Schluss. Was falsch war, lernst du nach und fragst es nochmals ab. Fang damit zwei, drei Tage vor dem Test an. So weisst du vor der Lehrperson, welche Wörter noch fehlen.",
       },
     ],
     sections: [
       {
-        id: "why-test-yourself",
-        heading: "Why testing beats re-reading",
+        id: "warum-abfragen-hilft",
+        heading: "Warum Abfragen mehr bringt als nochmals Lesen",
         blocks: [
           {
             type: "p",
-            text: "Re-reading makes words look familiar but does little for memory. Testing forces your brain to retrieve each word — and that retrieval is what builds lasting recall. Self-testing reliably produces stronger long-term retention than passive review, for the same time spent. In short, a test is a study method, not just an assessment.",
+            text: "Jedes Mal, wenn du ein Wort aus dem Gedächtnis holst, findest du es beim nächsten Mal leichter. Ein Test ist darum mehr als eine Kontrolle. Er ist selbst eine der wirksamsten Arten zu lernen.",
+          },
+          {
+            type: "p",
+            text: "Dazu kommt, dass du ehrlich siehst, was du kannst. Beim Durchlesen denkst du schnell «kenn ich». Beim Abfragen merkst du, ob du das Wort wirklich hinschreiben kannst, mit jedem Buchstaben.",
           },
         ],
       },
       {
-        id: "how-tests-work",
-        heading: "How online vocabulary tests work in Vocafy",
+        id: "so-wie-im-test",
+        heading: "Frag so ab, wie der Test fragt",
         blocks: [
-          {
-            type: "p",
-            text: "Open any list, start Test mode, and Vocafy runs you through it without hints, then shows results instantly. Missed words are tracked automatically, so you always know what to revise:",
-          },
           {
             type: "ul",
             items: [
-              "Test mode: recall the full answer under exam-like conditions.",
-              "Multiple Choice: a quicker vocabulary quiz to build recognition.",
-              "Instant results the moment you finish — no marking or printing.",
-              "Missed words saved automatically so you can target them.",
+              "Richtung: Fragt die Lehrperson Deutsch nach Englisch, übst du Deutsch nach Englisch. Die andere Richtung ist meist leichter und täuscht.",
+              "Schriftlich: Tippen oder schreiben. Im Kopf aufsagen reicht nicht, denn im Test zählt jeder Buchstabe.",
+              "Ohne Hilfe: Keine Lösung anschauen, bevor du fertig bist.",
+              "Gemischt: Im Test kommen die Wörter nicht in der Reihenfolge aus dem Heft. Misch die Liste, damit du die Wörter lernst und nicht ihre Reihenfolge.",
             ],
           },
         ],
       },
       {
-        id: "practice-and-exercises",
-        heading: "Exercises for every stage",
+        id: "test-in-vocafy",
+        heading: "So fragst du dich in Vocafy ab",
         blocks: [
           {
             type: "p",
-            text: "Match the exercise to your stage. Cards and Multiple Choice build early familiarity; Learn by typing pushes you to produce spellings from memory; Test mode confirms you can recall a whole list unaided. Switching between them keeps practice varied and effective.",
+            text: "Vocafy hat dafür zwei Modi. Im Test zieht Vocafy eine zufällige Auswahl aus deiner Liste. Du tippst alle Antworten und lässt am Schluss korrigieren. Dann siehst du, wie viel Prozent richtig waren, und unter jeder falschen Antwort steht die Lösung. Vor dem Start wählst du, ob das Wort oder die Übersetzung gezeigt wird. Auch im Test zählen Gross- und Kleinschreibung.",
+          },
+          {
+            type: "p",
+            text: "Match ist schneller: Du siehst ein Wort und wählst die passende Übersetzung aus mehreren Antworten, per Klick oder mit den Zifferntasten. Das eignet sich zum Aufwärmen. Für den Test zählt aber das Tippen, denn dort musst du das Wort selbst schreiben.",
+          },
+          {
+            type: "p",
+            text: "Test und Match speichern keinen Fortschritt. Sie zeigen dir, wo du stehst. Gelernt wird im Modus Study: Dort tippst du jeden Fehler sofort richtig nach, in Runden von 8 Wörtern.",
           },
         ],
       },
       {
-        id: "self-assessment",
-        heading: "Self-assessment without the guesswork",
+        id: "abend-vorher",
+        heading: "Wenn der Test schon morgen ist",
         blocks: [
           {
             type: "p",
-            text: "The hardest part of studying is knowing when you're ready. Quizzing yourself gives an honest measure of what you know and a precise list of what you don't — and progress tracking turns that into a clear picture, so you can stop reviewing mastered words and focus on the rest.",
+            text: "Manchmal ist es trotzdem der Abend vorher. Dann hilft ein fester Ablauf mehr als Panik:",
+          },
+          {
+            type: "ol",
+            items: [
+              "Mach die Liste vollständig: alle Wörter aus dem Heft, mit der Schreibweise aus dem Buch.",
+              "Mach einen Test, bevor du lernst. So weisst du, welche Wörter du schon kannst.",
+              "Lern nur die Fehler, in Runden von 8 Wörtern, und tipp jeden Fehler richtig nach.",
+              "Mach eine Pause und dann nochmals einen Test über die ganze Liste.",
+              "Geh schlafen. Am Morgen reicht ein kurzer Test.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Den ganzen Plan mit Zeiten findest du im Artikel «Vokabeltest morgen: so lernst du heute Abend noch».",
           },
         ],
       },
       {
-        id: "exam-preparation",
-        heading: "Using tests for exam preparation",
+        id: "wann-bist-du-bereit",
+        heading: "Wann bist du bereit?",
         blocks: [
           {
             type: "p",
-            text: "Schedule your testing rather than leaving it to the end. Take a full test a few days before the exam, focus on the words you miss, then test again the day before. Spacing your tests harnesses both spaced repetition and the testing effect. For a full plan, see our guide to vocabulary for exam preparation.",
+            text: "Du bist bereit, wenn du die ganze Liste in der Testrichtung ohne Fehler schreibst, und zwar an einem anderen Tag als dem, an dem du sie gelernt hast. Was nach einer Nacht noch da ist, hast du nicht bloss kurz im Kopf. In Vocafy siehst du es auch an den Symbolen: Zwei grüne Haken heissen, dass ein Wort mindestens zweimal in Folge richtig war.",
           },
         ],
       },
     ],
-    faqCategories: ["vocabulary-tests", "vocabulary-practice", "exam-preparation"],
+    faqCategories: ["vocabulary-tests", "exam-preparation"],
     related: [
-      { label: "Vocabulary Learning for Exam Preparation", href: `${routes.blog}/vocabulary-for-exam-preparation` },
-      { label: "How to Learn Vocabulary Faster", href: `${routes.blog}/how-to-learn-vocabulary-faster` },
-      { label: "Vocabulary Learning", href: routes.vocabularyLearning },
-      { label: "Language Learning Platform", href: routes.languageLearning },
+      { label: "Vokabeltest morgen: so lernst du heute Abend noch", href: `${routes.blog}/vokabeltest-morgen` },
+      { label: "Vokabeln für die Prüfung lernen", href: `${routes.blog}/vokabeln-pruefung-vorbereiten` },
+      { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
+      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
+      { label: "Preise", href: routes.pricing },
+      { label: "Wie Vocafy entstanden ist", href: routes.story },
     ],
-    ctaTitle: "Test your vocabulary for free",
+    ctaTitle: "Mach deinen ersten Test heute",
     ctaDescription:
-      "Create a free Vocafy account, turn your word list into an online vocabulary test, and see exactly which words you've mastered.",
+      "Leg die Liste an, mach einen Test und lern die Fehler in Runden nach. Du testest Vocafy 14 Tage, ohne Zahlungsdaten anzugeben.",
   },
 
-  // ── /language-learning ────────────────────────────────────────────────────
+  // ── /sprachen-lernen ─────────────────────────────────────────────────────
   {
     slug: "language-learning",
     path: routes.languageLearning,
-    eyebrow: "Language Learning Platform",
-    h1: "A language learning platform built on vocabulary",
-    lead: "Vocafy is a free language learning app and study platform for students. Build word lists in any language, practise flexibly, and grow the vocabulary that powers fluency.",
-    metaTitle: "Language Learning Platform & App for Students | Vocafy",
+    eyebrow: "Englisch und Französisch",
+    h1: "Englisch und Französisch Vokabeln lernen, ohne in die üblichen Fallen zu tappen",
+    lead: "Im Englisch kosten falsche Freunde und Schreibweisen Punkte, im Französisch Akzente und der Artikel. Lern diese Dinge von Anfang an mit, dann musst du sie vor dem Test nicht neu lernen.",
+    metaTitle: "Englisch & Französisch Vokabeln lernen: die Fallen",
     description:
-      "Vocafy is a free language learning platform and app for students. Build custom word lists in any language, practise with smart modes, and master vocabulary.",
-    keywords: ["language learning", "language learning platform", "language learning app", "student learning tool"],
+      "Englisch Vokabeln lernen ohne falsche Freunde, Französisch Vokabeln lernen mit Akzent und Artikel. Was in Schultests am meisten Punkte kostet.",
+    keywords: [
+      "Englisch Vokabeln lernen",
+      "Französisch Vokabeln lernen",
+      "falsche Freunde Englisch",
+      "Französisch Akzente",
+      "Sprachen lernen Schule",
+    ],
     intro: [
       {
         type: "p",
-        text: "Vocabulary is the foundation of language learning — you can know the grammar, but without words you can't understand or be understood. Vocafy is a free language learning platform that focuses on building that foundation, and works as an app on any device so practice fits into your day.",
+        text: "Kurz gesagt: Lern im Englisch jedes Wort mit der genauen Schreibweise und pass bei Wörtern auf, die wie deutsche aussehen. Lern im Französisch jedes Nomen mit Artikel und jedes Wort mit seinen Akzenten. Schreib beides so in deine Liste, wie es im Test richtig ist, dann übst du von Anfang an die richtige Form.",
       },
     ],
     sections: [
       {
-        id: "vocabulary-foundation",
-        heading: "Why vocabulary is the heart of language learning",
+        id: "englisch-falsche-freunde",
+        heading: "Englisch: falsche Freunde",
         blocks: [
           {
             type: "p",
-            text: "Vocabulary is one of the strongest predictors of comprehension. More words means you understand more of what you read and hear, and have more ways to express yourself. Grammar gives structure; vocabulary gives meaning. Vocafy concentrates on this high-leverage part of language learning.",
-          },
-        ],
-      },
-      {
-        id: "languages",
-        heading: "Learn multiple languages in one place",
-        blocks: [
-          {
-            type: "p",
-            text: "Vocafy works with any language pair you add, so you're never limited to a fixed catalogue:",
+            text: "Falsche Freunde sind englische Wörter, die wie deutsche aussehen, aber etwas anderes heissen. Sie sind gefährlich, weil du glaubst, sie schon zu kennen. Ein paar Beispiele:",
           },
           {
             type: "ul",
             items: [
-              "Study any pair — English, German, French, Spanish, Latin and more.",
-              "Keep several languages organised in separate word lists.",
-              "Use it for non-language subjects too, by treating definitions as translations.",
+              "become heisst werden, nicht bekommen. «Bekommen» heisst get oder receive.",
+              "gift heisst Geschenk. Das deutsche «Gift» heisst poison.",
+              "eventually heisst schliesslich oder irgendwann. «Eventuell» heisst maybe oder possibly.",
+              "sensible heisst vernünftig. «Sensibel» heisst sensitive.",
+              "handy heisst praktisch. Das «Handy» heisst mobile phone oder cell phone.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Zwanzig solche Paare mit Beispielsätzen stehen im Artikel über falsche Freunde Englisch–Deutsch.",
+          },
+        ],
+      },
+      {
+        id: "englisch-schreibweise",
+        heading: "Englisch: Schreibweise",
+        blocks: [
+          {
+            type: "p",
+            text: "Viele englische Wörter schreibt man anders, als man sie hört. Typische Stolpersteine sind necessary (ein c, zwei s), definitely (ohne a), separate (mit a nach dem p), receive (e vor i nach dem c) und Wednesday (mit d in der Mitte). Wer solche Wörter nur liest, schreibt sie im Test trotzdem falsch. Es hilft, sie mehrmals selbst zu tippen und jeden Fehler sofort zu korrigieren.",
+          },
+        ],
+      },
+      {
+        id: "franzoesisch-akzente",
+        heading: "Französisch: Akzente gehören zum Wort",
+        blocks: [
+          {
+            type: "p",
+            text: "Im Französisch ist der Akzent ein Teil des Wortes. «ou» heisst oder, «où» heisst wo. «a» ist eine Form von avoir (er hat), «à» heisst nach, in oder zu. Fehlt der Akzent, gibt es im Test meist einen Abzug. Darum gehören die Akzente in deine Liste, genau so wie im Buch.",
+          },
+          {
+            type: "p",
+            text: "Auf einer Schweizer Tastatur liegen é, à und è mit der Umschalttaste auf den Tasten von ö, ä und ü. Am Handy hältst du den Buchstaben gedrückt, bis die Auswahl mit den Akzenten erscheint.",
+          },
+        ],
+      },
+      {
+        id: "franzoesisch-artikel",
+        heading: "Französisch: Nomen immer mit Artikel",
+        blocks: [
+          {
+            type: "p",
+            text: "Ob ein Nomen männlich oder weiblich ist, lässt sich selten erraten, und es stimmt oft nicht mit dem Deutschen überein. «la table» ist weiblich, obwohl es der Tisch heisst. «le lait» ist männlich, die Milch auf Deutsch weiblich. Lern darum nie «table» allein, immer «la table».",
+          },
+          {
+            type: "p",
+            text: "Bei Wörtern, die mit einem Vokal beginnen, verrät l' das Geschlecht nicht: «l'école» kann alles sein. Schreib in solchen Fällen «une école» in die Liste, dann lernst du das Geschlecht mit.",
+          },
+        ],
+      },
+      {
+        id: "so-hilft-vocafy",
+        heading: "So hilft Vocafy dabei",
+        blocks: [
+          {
+            type: "p",
+            text: "In Vocafy zählen Akzente und Gross- und Kleinschreibung. Tippst du «ecole» statt «école», ist die Antwort falsch, und du tippst das Wort mit Akzent nach, bevor es weitergeht. Die falschen Buchstaben färbt Vocafy rot, so siehst du genau, wo der Fehler war. Wenn du die Artikel in die Liste schreibst, fragt Vocafy sie automatisch mit ab.",
+          },
+          {
+            type: "p",
+            text: "Vocafy funktioniert mit jedem Sprachpaar, denn du schreibst die Listen selbst. Gedacht ist es vor allem für Englisch und Französisch in der Schule, es geht aber genauso mit Italienisch, Latein oder Fachbegriffen aus Bio. Achte darauf, dass in jedem Eintrag nur eine Lösung steht, denn Vocafy vergleicht die ganze Antwort Zeichen für Zeichen. Die Oberfläche der App ist auf Englisch.",
+          },
+        ],
+      },
+    ],
+    faqCategories: ["language-learning", "online-learning", "flashcards"],
+    related: [
+      { label: "Falsche Freunde Englisch–Deutsch: 20 Wörter", href: `${routes.blog}/falsche-freunde-englisch-deutsch` },
+      { label: "Neue Wörter merken", href: `${routes.blog}/neue-woerter-merken` },
+      { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
+      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
+      { label: "Preise", href: routes.pricing },
+      { label: "Wie Vocafy entstanden ist", href: routes.story },
+    ],
+    ctaTitle: "Leg deine Englisch- oder Französischliste an",
+    ctaDescription:
+      "Schreib die Wörter mit Artikel und Akzenten in die Liste und lern sie in Runden mit 8 Wörtern. Du testest 14 Tage, ohne Zahlungsdaten anzugeben.",
+  },
+
+  // ── /quizlet-alternative ─────────────────────────────────────────────────
+  {
+    slug: "quizlet-alternative",
+    path: routes.quizletAlternative,
+    eyebrow: "Quizlet-Alternative",
+    h1: "Vocafy als Quizlet-Alternative: was gleich ist und was nicht",
+    lead: "Vocafy ist eine Quizlet-Alternative für Schülerinnen und Schüler, die ihre eigenen Listen aus dem Unterricht lernen. Der grösste Unterschied: Ein falsch getipptes Wort tippst du in Vocafy richtig nach, bevor es weitergeht.",
+    metaTitle: "Quizlet Alternative: Vocafy im fairen Vergleich",
+    description:
+      "Quizlet Alternative für die Schule: Was bei Vocafy gleich ist, wo es anders lernt (Fehler nachtippen) und wo Quizlet vorne liegt. Mit Preisen.",
+    keywords: ["Quizlet Alternative", "Alternative zu Quizlet", "Quizlet Vergleich", "Vokabeltrainer", "Karteikarten online"],
+    intro: [
+      {
+        type: "p",
+        text: "Kurz gesagt: Wenn du vor allem eigene Listen aus der Schule lernst und willst, dass jeder Fehler sofort korrigiert wird, passt Vocafy. Wenn du fertige Lernsets von anderen, eine App aus dem Store oder viele Spielmodi suchst, ist Quizlet stärker. Hier steht beides nebeneinander, mit dem Stand von November 2026.",
+      },
+    ],
+    sections: [
+      {
+        id: "warum-es-vocafy-gibt",
+        heading: "Warum es Vocafy gibt",
+        blocks: [
+          {
+            type: "p",
+            text: "Kevin Schmid hat Vocafy 2023 als Schüler gebaut. Er lernte damals seine Vokabeln mit Quizlet. Im Lernmodus konnte er ein Wort falsch tippen, sah kurz die Lösung, und es ging weiter. Er wollte aber gezwungen sein, das Wort zuerst richtig zu schreiben. Also baute er eine eigene Website, auf der genau das passiert. Seit Mai 2023 ist Vocafy online.",
+          },
+          {
+            type: "p",
+            text: "Das ist seine Erfahrung mit Quizlet von damals. Quizlet hat sich seither weiterentwickelt. Wie der Lernmodus dort heute arbeitet, siehst du am besten, wenn du ihn selbst ausprobierst.",
+          },
+        ],
+      },
+      {
+        id: "was-gleich-ist",
+        heading: "Was gleich ist",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Du lernst mit Listen aus Wort und Übersetzung, die du selbst anlegen kannst.",
+              "Es gibt einen Lernmodus, in dem du die Antwort tippst, einen Test und ein Spiel zum Zuordnen.",
+              "Beides läuft im Browser auf Handy, Tablet und Computer.",
+              "Listen lassen sich per Link mit anderen teilen.",
             ],
           },
         ],
       },
       {
-        id: "custom-word-lists",
-        heading: "Build custom word lists from your course",
+        id: "wo-vocafy-anders-ist",
+        heading: "Wo Vocafy anders ist",
         blocks: [
           {
-            type: "p",
-            text: "The most useful vocabulary is what's in front of you. Create custom lists from your class or textbook in seconds, so you practise exactly what you're studying. You can also learn from lists made by friends and the community, and share your own — ideal for a class working through the same material.",
+            type: "ul",
+            items: [
+              "Nachtippen ist Pflicht: Ein falsches Wort tippst du richtig nach, bevor das nächste kommt. Das Nachtippen zählt nicht als richtige Antwort.",
+              "Kleine Runden: Eine Runde hat 8 Wörter. Neue und falsche Wörter kommen vor denen, die schon sitzen.",
+              "«Despite Correct»: Stimmte deine Antwort eigentlich, etwa ein Synonym, nimmst du den Fehler mit einem Klick zurück.",
+              "Preis: Nach 14 Tagen Test kostet Core CHF 2.90 im Monat oder CHF 24.– im Jahr.",
+              "Keine Werbung: Vocafy zeigt keine Anzeigen.",
+            ],
           },
         ],
       },
       {
-        id: "flexible-studying",
-        heading: "Flexible studying that fits your day",
+        id: "wo-quizlet-vorne-liegt",
+        heading: "Wo Quizlet vorne liegt",
         blocks: [
           {
-            type: "p",
-            text: "Language learning rewards little-and-often practice. Vocafy runs in any browser on desktop, tablet and phone with nothing to install, and your lists and progress follow you across devices — so you can study for a few minutes on the bus and pick up where you left off.",
+            type: "ul",
+            items: [
+              "Fertige Lernsets: Auf Quizlet findest du sehr viele Sets, die andere schon erstellt haben. In Vocafy waren es im Februar 2026 80 Listen. Meist legst du deine Liste also selbst an.",
+              "Apps in den Stores: Quizlet gibt es als App, zum Beispiel im App Store. Vocafy läuft nur im Browser.",
+              "Mehr Modi: Quizlet bietet mehr Lern- und Spielmodi. Bei Vocafy sind Karteikarten, Memory und Gravity erst Prototypen.",
+              "Sprache: Die Oberfläche von Vocafy ist auf Englisch.",
+              "Import: Eine Liste aus Quizlet übernimmst du nicht mit einem Klick. In Vocafy fügst du Wörter als Text ein, eine Zeile das Wort, die nächste die Übersetzung.",
+            ],
           },
         ],
       },
       {
-        id: "benefits-for-students",
-        heading: "Benefits for students",
+        id: "was-es-kostet",
+        heading: "Was es kostet",
         blocks: [
           {
             type: "p",
-            text: "It's free, focused, and grounded in techniques that improve results: active recall and spaced repetition help you learn more in less time, progress tracking keeps you motivated, and studying anywhere makes a daily habit realistic. Create a free account, add your first list, and start turning words into knowledge you can use.",
+            text: "Vocafy testest du 14 Tage, ohne Zahlungsdaten anzugeben. Danach kostet Core CHF 2.90 im Monat oder CHF 24.– im Jahr, das sind CHF 2.– pro Monat. Core enthält alles, was Vocafy heute kann. Pro ist in Arbeit und noch nicht zu kaufen.",
+          },
+          {
+            type: "p",
+            text: "Quizlet Plus stand im Schweizer App Store mit CHF 8.00 und CHF 35.00 (Stand November 2026). Welcher Preis für welchen Zeitraum gilt, steht dort nicht. Laut der Beschreibung im App Store gehört werbefreies Lernen zu Quizlet Plus. Die aktuellen Preise siehst du direkt bei Quizlet.",
+          },
+        ],
+      },
+      {
+        id: "welches-passt",
+        heading: "Welches passt zu dir?",
+        blocks: [
+          {
+            type: "p",
+            text: "Nimm Quizlet, wenn du fertige Sets suchst oder eine App aus dem Store willst. Nimm Vocafy, wenn du die Listen aus deinem Unterricht lernst und willst, dass jeder Fehler sofort korrigiert wird. Am einfachsten probierst du es mit der Liste für deinen nächsten Test aus: 14 Tage, ohne Zahlungsdaten.",
+          },
+          {
+            type: "p",
+            text: "Quizlet ist eine Marke von Quizlet Inc. Vocafy ist ein eigenständiges Projekt und steht in keiner Verbindung zu Quizlet Inc.",
           },
         ],
       },
     ],
-    faqCategories: ["language-learning", "online-learning", "product"],
+    faqCategories: ["product", "vocabulary-practice"],
     related: [
-      { label: "Best Ways to Remember New Words", href: `${routes.blog}/best-ways-to-remember-new-words` },
-      { label: "10 Proven Vocabulary Learning Techniques", href: `${routes.blog}/vocabulary-learning-techniques` },
-      { label: "Vocabulary Learning", href: routes.vocabularyLearning },
-      { label: "Vocabulary Test & Practice", href: routes.vocabularyTest },
+      { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
+      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Lernmethoden für Vokabeln", href: `${routes.blog}/lernmethoden-vokabeln` },
+      { label: "Preise", href: routes.pricing },
+      { label: "Wie Vocafy entstanden ist", href: routes.story },
     ],
-    ctaTitle: "Start learning a language for free",
+    ctaTitle: "Probier den Unterschied mit deiner eigenen Liste",
     ctaDescription:
-      "Create your free Vocafy account, build word lists in any language, and grow the vocabulary that powers real fluency.",
+      "Leg eine Liste an, tipp ein Wort absichtlich falsch und schau, was passiert. Du testest Vocafy 14 Tage, ohne Zahlungsdaten anzugeben.",
   },
 ]
 

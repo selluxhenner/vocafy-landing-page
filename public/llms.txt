@@ -1,36 +1,55 @@
 # Vocafy
 
-> Vocafy is a free vocabulary learning platform for students. Build custom word lists, practice with multiple learning modes, test yourself, and track your progress to master vocabulary for school, language learning, and exam preparation.
+> Vocafy ist ein Vokabeltrainer im Browser für Schülerinnen und Schüler. Wer ein Wort falsch tippt, tippt es richtig nach, bevor es weitergeht. Gelernt wird in Runden mit 8 Wörtern, dazu kommen ein Test mit Ergebnis in Prozent und das Zuordnen-Spiel Match. 14 Tage kostenlos testen, danach Core für CHF 2.90 im Monat oder CHF 24.– im Jahr.
 
-Vocafy (https://vocafy.ch) is a modern, free vocabulary trainer aimed at students, schools, and language learners. The web app is available at https://app.vocafy.ch.
+Vocafy (https://vocafy.ch) kommt aus der Schweiz und richtet sich an Schülerinnen und Schüler der Oberstufe und des Gymnasiums, die Englisch, Französisch oder andere Fächer mit Wortlisten lernen. Kevin Schmid hat Vocafy als Schüler gebaut; online ist es seit Mai 2023. Die Web-App läuft unter https://app.vocafy.ch. Die Website ist auf Deutsch, die Oberfläche der App auf Englisch.
 
-## What Vocafy does
+## Was Vocafy macht
 
-- **Word lists**: Create your own vocabulary word lists, or learn from lists made by friends and the community.
-- **Learning modes**: Practice with Cards, Learn by typing, Test mode, and Multiple Choice. Planned modes include Assign, Memory, and Gravity.
-- **Learn & correct**: A learn-and-correct flow repeats the words you get wrong, using active recall for long-term retention.
-- **Testing mode**: Drill a list and prepare for vocabulary tests and exams.
-- **Progress tracking**: See which words you have mastered and which still need work.
-- **Languages**: Works with any language pair; commonly used for English, German, and French vocabulary.
+- **Wortlisten**: Eigene Listen anlegen, als Text importieren (eine Zeile das Wort, die nächste die Übersetzung), bearbeiten, mehrere Listen zusammenlegen, ausdrucken und per Link teilen. Listen sind öffentlich sichtbar, mit dem Benutzernamen der Person, die sie erstellt hat.
+- **Study (Lernmodus)**: Du siehst ein Wort und tippst die Übersetzung. Ist sie falsch, zeigt Vocafy die Lösung mit den falschen Buchstaben in Rot, und du tippst das Wort richtig nach, bevor es weitergeht. Das Nachtippen zählt nicht als richtig. Mit «Despite Correct» nimmst du einen Fehler zurück, wenn deine Antwort eigentlich stimmte, etwa bei einem Synonym. Gross- und Kleinschreibung und Akzente zählen.
+- **Runden und Punktzahl**: Eine Runde hat 8 Wörter. Vocafy führt pro Wort eine Punktzahl; neue und falsche Wörter kommen in der nächsten Runde vor denen, die schon sitzen. Vocafy plant keine Wiederholungen über mehrere Tage (kein Spaced Repetition).
+- **Test**: Eine zufällige Auswahl aus der Liste, schriftlich, ohne Hinweise, mit Ergebnis in Prozent und Lösung zu jedem Fehler. Ergebnisse werden nicht gespeichert.
+- **Match**: Zuordnen-Spiel mit mehreren Antworten zur Auswahl.
+- **Fortschritt**: Symbole pro Wort (zwei rote Kreuze bis zwei grüne Haken) und Filter für falsche, richtige und noch nicht gelernte Wörter. Gespeichert wird der Fortschritt nur mit Konto.
+- **Prototypen**: Karteikarten, Memory und Gravity sind noch nicht fertig.
 
-## Key facts
+## Fakten
 
-- Price: Free to use.
-- Audience: Students, schools, language learners, exam preparation.
-- Platform: Web app (works on desktop and mobile browsers).
-- Account: A free account is needed to save progress and create word lists.
+- Preis: 14 Tage kostenlos testen, ohne Zahlungsdaten; danach verlängert sich nichts automatisch. Core kostet CHF 2.90 im Monat oder CHF 24.– im Jahr, jederzeit kündbar auf das Ende der bezahlten Periode. Pro ist in Arbeit, noch nicht zu kaufen, geplant für CHF 7.90 im Monat.
+- Zahlung: über Stripe. Welche Zahlungsarten verfügbar sind, zeigt die Zahlungsseite.
+- Unter 18: Für ein Abo braucht es das Einverständnis der Eltern.
+- Plattform: Web-App im Browser auf Handy, Tablet und Computer. Keine App im App Store oder bei Google Play.
+- Werbung: keine.
+- Daten: Server von Hetzner in Deutschland.
+- Quizlet: Vocafy steht in keiner Verbindung zu Quizlet Inc.
 
-## Common questions
+## Häufige Fragen
 
-- **What is Vocafy?** A free online vocabulary learning platform for students to build word lists, practice, test themselves, and track progress.
-- **Is Vocafy free?** Yes, it is currently free and planned to stay free.
-- **How do I learn vocabulary with Vocafy?** Create or choose a word list, then practice it with the learning modes; the learn-and-correct flow repeats words you miss.
-- **Which languages?** Any language pair you add — commonly English, German, and French.
-- **Exam prep?** Yes — create a list from class material, drill it in testing mode, and use progress tracking before your test.
+- **Was ist Vocafy?** Ein Vokabeltrainer im Browser, bei dem du falsch getippte Wörter richtig nachtippst, bevor es weitergeht.
+- **Was kostet Vocafy?** 14 Tage kostenlos testen, danach Core für CHF 2.90 im Monat oder CHF 24.– im Jahr.
+- **Gibt es eine App?** Nein, Vocafy läuft im Browser unter app.vocafy.ch.
+- **Welche Sprachen?** Jede, denn die Listen schreibst du selbst; gedacht vor allem für Englisch und Französisch in der Schule.
+- **In welcher Sprache ist die App?** Die Oberfläche ist auf Englisch.
+- **Wie kündige ich?** Über das Kundenportal von Stripe, verlinkt auf vocafy.ch/preise, oder per E-Mail.
+
+## Seiten
+
+- Startseite: https://vocafy.ch
+- Preise: https://vocafy.ch/preise
+- Kostenlos testen: https://vocafy.ch/start
+- Vokabeln lernen: https://vocafy.ch/vokabeln-lernen
+- Vokabeltest: https://vocafy.ch/vokabeltest
+- Englisch und Französisch Vokabeln lernen: https://vocafy.ch/sprachen-lernen
+- Quizlet-Alternative: https://vocafy.ch/quizlet-alternative
+- Für Eltern: https://vocafy.ch/eltern
+- Wie Vocafy entstanden ist: https://vocafy.ch/geschichte
+- Blog: https://vocafy.ch/blog
+- Datenschutz: https://vocafy.ch/datenschutz
+- AGB: https://vocafy.ch/agb
 
 ## Links
 
-- Website: https://vocafy.ch
-- Web app: https://app.vocafy.ch
-- Word lists: https://app.vocafy.ch/wordlists
+- Web-App: https://app.vocafy.ch
+- Wortlisten: https://app.vocafy.ch/wordlists
 - Instagram: https://instagram.com/vocafy_app
