@@ -1,66 +1,36 @@
-'use client'
+import type { ReactNode } from "react"
 
-import * as React from 'react'
-import * as AccordionPrimitive from '@radix-ui/react-accordion'
-import { ChevronDownIcon } from 'lucide-react'
-
-import { cn } from '@/lib/utils'
-
-function Accordion({
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Root>) {
-  return <AccordionPrimitive.Root data-slot="accordion" {...props} />
+/**
+ * The site's accordion. It used to be built on Radix; since the paid launch it is the browser's own
+ * <details> element, so the questions open without any JavaScript, work in every in-app browser,
+ * and the answers are in the HTML for search engines. Items that share a `name` close each other
+ * in current browsers; older ones simply allow several open at once.
+ */
+export function Accordion({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={className}>{children}</div>
 }
 
-function AccordionItem({
-  className,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return (
-    <AccordionPrimitive.Item
-      data-slot="accordion-item"
-      className={cn('border-b last:border-b-0', className)}
-      {...props}
-    />
-  )
-}
-
-function AccordionTrigger({
-  className,
+export function AccordionItem({
+  question,
   children,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
-  return (
-    <AccordionPrimitive.Header className="flex">
-      <AccordionPrimitive.Trigger
-        data-slot="accordion-trigger"
-        className={cn(
-          'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-md py-4 text-left text-sm font-medium transition-all outline-none hover:underline focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <ChevronDownIcon className="text-muted-foreground pointer-events-none size-4 shrink-0 translate-y-0.5 transition-transform duration-200" />
-      </AccordionPrimitive.Trigger>
-    </AccordionPrimitive.Header>
-  )
-}
-
-function AccordionContent({
+  group,
   className,
-  children,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+}: {
+  question: string
+  children: ReactNode
+  /** Items with the same group name close each other. */
+  group: string
+  className?: string
+}) {
   return (
-    <AccordionPrimitive.Content
-      data-slot="accordion-content"
-      className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm"
-      {...props}
-    >
-      <div className={cn('pt-0 pb-4', className)}>{children}</div>
-    </AccordionPrimitive.Content>
+    <details className={className} name={group}>
+      <summary className="faq-q">
+        <h3 className="faq-head">{question}</h3>
+        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M2.5 5.5 L8 11 L13.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      <div className="faq-a">{children}</div>
+    </details>
   )
 }
-
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent }

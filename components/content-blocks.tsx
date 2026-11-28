@@ -1,7 +1,6 @@
 import type { Block } from "@/lib/blog"
-import { ProseList } from "@/components/prose"
 
-/** Renders an array of content Blocks (shared by blog articles and landing pages). */
+/** Renders an array of content blocks (shared by blog articles and the SEO pages). */
 export function ContentBlocks({ blocks }: { blocks: Block[] }) {
   return (
     <>
@@ -12,7 +11,13 @@ export function ContentBlocks({ blocks }: { blocks: Block[] }) {
           case "h3":
             return <h3 key={i}>{block.text}</h3>
           case "ul":
-            return <ProseList key={i} items={block.items} />
+            return (
+              <ul key={i}>
+                {block.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+            )
           case "ol":
             return (
               <ol key={i}>

@@ -5,7 +5,16 @@
  * FAQ content (FAQPage).
  */
 import { site } from "./site"
-import { faqs, type Faq } from "./faqs"
+import { faqs } from "./faqs"
+import { billing, canBuy } from "./billing"
+import { facts } from "./facts"
+import { contactEmail } from "./links"
+
+/** A question with its answer. lib/faqs.ts and lib/site-faqs.ts both fit. */
+export interface QuestionAnswer {
+  question: string
+  answer: string
+}
 
 const ID = {
   org: `${site.url}/#organization`,
@@ -27,7 +36,7 @@ export function organizationSchema() {
     legalName: site.organization.legalName,
     url: site.url,
     logo: `${site.url}/icon.png`,
-    email: site.organization.email,
+    email: contactEmail,
     foundingDate: site.organization.foundingYear,
     description: site.description,
     sameAs: [site.instagram],
@@ -47,38 +56,61 @@ export function websiteSchema() {
   }
 }
 
+/**
+ * The product, stated as it is: a paid web app with a test period.
+ * Offers: Core by month and by year, in CHF, from lib/billing.ts. No rating or review markup:
+ * there are no collected reviews.
+ */
 export function softwareApplicationSchema() {
+  const { core } = billing.plans
+  // "In stock" is stated only for a plan that can be bought on the site right now (its payment link is set).
+  const offer = (name: string, price: number, unit: "MON" | "ANN", link: string) => ({
+    "@type": "Offer",
+    name,
+    price: price.toFixed(2),
+    priceCurrency: billing.currency,
+    ...(canBuy(link) ? { availability: "https://schema.org/InStock" } : {}),
+    url: `${site.url}/preise`,
+    category: "subscription",
+    priceSpecification: {
+      "@type": "UnitPriceSpecification",
+      price: price.toFixed(2),
+      priceCurrency: billing.currency,
+      billingDuration: 1,
+      billingIncrement: 1,
+      unitCode: unit,
+    },
+  })
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": ID.app,
     name: site.name,
     applicationCategory: "EducationalApplication",
-    applicationSubCategory: "Vocabulary Learning Platform",
-    operatingSystem: "Web, iOS, Android",
+    applicationSubCategory: "Vokabeltrainer",
+    // Runs in the browser. There is no app in the App Store or Play Store.
+    operatingSystem: "Web",
     url: site.appUrl,
     description: site.description,
-    inLanguage: site.languages,
+    inLanguage: "en",
     featureList: [
-      "Create custom vocabulary word lists",
-      "Multiple learning modes (Cards, Typing, Multiple Choice)",
-      "Vocabulary testing mode",
-      "Progress tracking",
-      "Community-shared word lists",
+      "Eigene Wortlisten anlegen, als Text importieren, bearbeiten, zusammenlegen, drucken und teilen",
+      `Lernen in Runden von ${facts.roundSize} Wörtern: falsch getippte Wörter werden nochmals richtig getippt`,
+      "Fortschritt pro Wort",
+      "Test",
+      "Zuordnen (Match)",
     ],
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
+    offers: [
+      offer(`${core.name}, monatlich`, core.monthly.amount, "MON", core.monthly.link),
+      offer(`${core.name}, jährlich`, core.yearly.amount, "ANN", core.yearly.link),
+    ],
+    isAccessibleForFree: false,
     publisher: { "@id": ID.org },
-    isAccessibleForFree: true,
   }
 }
 
 /** FAQPage schema for a given set of FAQs (defaults to the full homepage set). */
-export function faqPageSchema(items: Faq[] = faqs) {
+export function faqPageSchema(items: QuestionAnswer[] = faqs) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -161,9 +193,9 @@ export function graph(...nodes: object[]) {
 
 /**
  * Site-wide entity graph injected on every page (Organization, WebSite,
- * SoftwareApplication). FAQPage is intentionally NOT included here — it must
- * only appear on pages that visibly render those exact FAQs (the homepage and
- * the landing pages add their own), otherwise Google flags a content mismatch.
+ * SoftwareApplication). FAQPage is not included here: it may only appear on
+ * pages that show those exact questions (home, pricing and the SEO pages add
+ * their own), otherwise Google flags a content mismatch.
  */
 export function siteJsonLd() {
   return {

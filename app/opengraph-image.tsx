@@ -1,15 +1,23 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
+import { billing } from "@/lib/billing"
+import { price } from "@/lib/prices"
 import { site } from "@/lib/site"
 
 export const alt = site.ogImageAlt
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
+// Drawn once at build time: the site is a static export.
+export const dynamic = "force-static"
 
 /**
- * Branded 1200×630 OpenGraph image, generated at build/request time so the
- * social preview stays on-brand (dark ink background, cyan VOCAFY wordmark).
+ * Share image, 1200 x 630, in the look of the site and of the Instagram profile:
+ * the app's ground, the gradient hexagon with the V cut out, the one sentence, Quicksand.
  */
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const font = await readFile(join(process.cwd(), "app/_fonts/Quicksand-Bold.ttf"))
+
   return new ImageResponse(
     (
       <div
@@ -17,66 +25,40 @@ export default function OpengraphImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: "linear-gradient(135deg, #061018 0%, #07121f 45%, #0a0a12 100%)",
-          color: "white",
-          fontFamily: "sans-serif",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 80px",
+          background: "#0c0f15",
+          color: "#e7e7e7",
+          fontFamily: "Quicksand",
         }}
       >
-        {/* Accent glows (Satori-friendly: solid circles, no filters) */}
-        <div
-          style={{
-            position: "absolute",
-            top: -160,
-            left: -120,
-            width: 520,
-            height: 520,
-            borderRadius: "9999px",
-            background: "rgba(34,211,238,0.16)",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: -200,
-            right: -140,
-            width: 560,
-            height: 560,
-            borderRadius: "9999px",
-            background: "rgba(59,130,246,0.14)",
-          }}
-        />
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "14px",
-            fontSize: 30,
-            letterSpacing: "0.25em",
-            color: "#67e8f9",
-            textTransform: "uppercase",
-          }}
-        >
-          Vocabulary learning platform
+        <div style={{ display: "flex", flexDirection: "column", width: 640 }}>
+          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.06, letterSpacing: "-0.02em" }}>
+            Falsch getippt? Dann tippst du es nochmal richtig.
+          </div>
+          <div style={{ display: "flex", marginTop: 36, fontSize: 30, lineHeight: 1.3, color: "#00ffc2" }}>
+            {`Vocafy: ${billing.trialDays} Tage kostenlos testen, danach ab ${price.coreMonthly} im Monat`}
+          </div>
         </div>
 
-        <div style={{ display: "flex", fontSize: 132, fontWeight: 800, marginTop: 24, letterSpacing: "-0.03em" }}>
-          <span style={{ color: "#22d3ee" }}>VOC</span>
-          <span style={{ color: "white" }}>A</span>
-          <span style={{ color: "#22d3ee" }}>FY</span>
-        </div>
-
-        <div style={{ display: "flex", fontSize: 44, marginTop: 8, maxWidth: 900, color: "#cbd5e1", lineHeight: 1.3 }}>
-          Master every word that matters — build word lists, practice and test yourself.
-        </div>
-
-        <div style={{ display: "flex", marginTop: 48, fontSize: 28, color: "#94a3b8" }}>
-          Free vocabulary trainer for students · vocafy.ch
-        </div>
+        {/* The mark: app hexagon (90 x 80) in the gradient of --colorMain, V in the ground colour */}
+        <svg width="396" height="352" viewBox="0 0 90 80">
+          <defs>
+            <linearGradient id="g" x1="0.38" y1="0" x2="0.62" y2="1">
+              <stop offset="0" stopColor="#00ffc2" />
+              <stop offset="1" stopColor="#1b7eff" />
+            </linearGradient>
+          </defs>
+          <path d="M20 0 L70 0 L90 40 L70 80 L20 80 L0 40 Z" fill="url(#g)" />
+          <path d="M20.85 20.55 L33.7 20.55 L39.41 33.85 L32.95 48.7 Z" fill="#0c0f15" />
+          <path d="M57.27 20.55 L69.15 20.55 L50.88 62.97 L39.18 62.97 Z" fill="#0c0f15" />
+        </svg>
       </div>
     ),
-    { ...size },
+    {
+      ...size,
+      fonts: [{ name: "Quicksand", data: font, weight: 700, style: "normal" }],
+    },
   )
 }

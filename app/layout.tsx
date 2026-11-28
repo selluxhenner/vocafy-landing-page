@@ -1,29 +1,16 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Inter, Fraunces, JetBrains_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import type { Metadata, Viewport } from "next"
+import type { ReactNode } from "react"
+import { Quicksand } from "next/font/google"
+import { JsonLd } from "@/components/json-ld"
+import { Measure } from "@/components/measure"
 import { site } from "@/lib/site"
 import { siteJsonLd } from "@/lib/structured-data"
 import "./globals.css"
 
-const inter = Inter({
+// Quicksand: the typeface of the app since 2023. One family for the whole site, loaded once (variable weight).
+const quicksand = Quicksand({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-})
-
-// Editorial serif for headlines — gives the "dictionary / literary" feel
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  display: "swap",
-  axes: ["opsz", "SOFT"],
-})
-
-// Monospace for phonetic spellings on the word cards
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-jb",
+  variable: "--font-quicksand",
   display: "swap",
 })
 
@@ -36,10 +23,9 @@ export const metadata: Metadata = {
   description: site.description,
   keywords: [...site.keywords],
   applicationName: site.name,
-  authors: [{ name: "Vocafy Team", url: site.url }],
-  creator: "Vocafy",
-  publisher: "Vocafy",
-  generator: "Next.js",
+  authors: [{ name: "Kevin Schmid", url: site.url }],
+  creator: "Kevin Schmid",
+  publisher: site.name,
   category: "education",
   alternates: {
     canonical: "/",
@@ -61,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    locale: "en_US",
+    locale: "de_CH",
   },
   twitter: {
     card: "summary_large_image",
@@ -70,28 +56,25 @@ export const metadata: Metadata = {
     site: site.twitter,
     creator: site.twitter,
   },
-  // Icons are served via the app-router file conventions:
-  // app/favicon.ico (16/32/48), app/icon.png (512) and app/apple-icon.png (180)
+  // Icons come from the file conventions: app/favicon.ico, app/icon.png (512) and app/apple-icon.png (180),
+  // all three the hexagon with the V cut out, as on the Instagram profile.
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0c0f15",
+  colorScheme: "dark",
+}
+
+export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`scroll-smooth ${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="font-sans antialiased">
-        {/* Schema.org structured data: Organization, WebSite, SoftwareApplication, FAQPage */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
-        />
+    <html lang="de-CH" className={quicksand.variable}>
+      <body>
+        {/* Schema.org: Organization, WebSite, SoftwareApplication. FAQ schema is added by the pages that show the questions. */}
+        <JsonLd data={siteJsonLd()} />
         {children}
-        <Analytics />
+        <Measure />
       </body>
     </html>
   )

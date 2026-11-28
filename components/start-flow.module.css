@@ -1,0 +1,266 @@
+/* The start flow: three questions answered with hexagon choices, then the plan. */
+
+.flow {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(1.25rem, 0.5rem + 4vw, 5rem) var(--space);
+  /* Width of the honeycomb: the phone's content width, at most 26rem. */
+  --cw: min(100vw - 2 * var(--gutter), 26rem);
+}
+
+@media (min-width: 900px) {
+  .flow {
+    --cw: 32rem;
+  }
+}
+
+/* Where you are: three hexagons, one per question. */
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2rem;
+  background: var(--line);
+  clip-path: polygon(22.22% 0, 77.78% 0, 100% 50%, 77.78% 100%, 22.22% 100%, 0 50%);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps li[data-state="now"] {
+  background: var(--grad);
+  color: var(--ground);
+}
+
+.steps li[data-state="done"] {
+  background: var(--cyan);
+  color: var(--ground);
+}
+
+.question {
+  font-size: clamp(1.875rem, 1.3rem + 2.8vw, 3.25rem);
+  max-width: 16ch;
+}
+
+.question:focus {
+  outline: none;
+}
+
+/*
+  Honeycomb of six choices, packed like the tiles on the app's home screen.
+  The app hexagon is 90 wide and 80 high; its side points stand out by 20, so the next
+  column starts after 70/90 of the width and sits half a tile lower.
+*/
+.comb {
+  --g: 8px; /* at least 8px between two things that can be tapped */
+  --w: calc((var(--cw) - 2 * var(--g)) / 2.5556);
+  --hh: calc(var(--w) * 80 / 90);
+  --px: calc(var(--w) * 0.7778 + var(--g));
+  --py: calc(var(--hh) + var(--g));
+  position: relative;
+  width: var(--cw);
+  height: calc(2.5 * var(--py) - var(--g));
+}
+
+.tile {
+  position: absolute;
+  left: calc(var(--c) * var(--px));
+  top: calc(var(--r) * var(--py) + var(--odd) * var(--py) / 2);
+  width: var(--w);
+  height: var(--hh);
+  isolation: isolate;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(0.8125rem, 0.35rem + 2.4vw, 1.1875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tile > span {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 100%;
+  height: 100%;
+  padding-inline: 12%;
+  background: var(--grad);
+  clip-path: polygon(22.22% 0, 77.78% 0, 100% 50%, 77.78% 100%, 22.22% 100%, 0 50%);
+  isolation: isolate;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Not chosen: the gradient is only the rim, the inside is the colour of the app's cards. */
+.tile > span::before {
+  content: "";
+  position: absolute;
+  inset: 3px 3.4px;
+  z-index: -1;
+  background: var(--panel-b);
+  clip-path: polygon(22.22% 0, 77.78% 0, 100% 50%, 77.78% 100%, 22.22% 100%, 0 50%);
+}
+
+.tile:hover > span::before {
+  background: var(--panel-a);
+}
+
+.tile[aria-pressed="true"] {
+  color: var(--ground);
+}
+
+.tile[aria-pressed="true"] > span::before {
+  display: none;
+}
+
+.tile::before,
+.tile::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  display: none;
+  clip-path: polygon(22.22% 0, 77.78% 0, 100% 50%, 77.78% 100%, 22.22% 100%, 0 50%);
+}
+
+.tile::before {
+  inset: -7px -8px;
+  background: var(--ink);
+}
+
+.tile::after {
+  inset: -4px -4.5px;
+  background: var(--ground);
+}
+
+.tile:focus-visible {
+  outline: none;
+  z-index: 1;
+}
+
+.tile:focus-visible::before,
+.tile:focus-visible::after {
+  display: block;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.fieldwrap {
+  display: grid;
+  gap: 0.375rem;
+  width: min(100%, 16rem);
+}
+
+.fieldwrap label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.field {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  border-bottom: 2px solid var(--cyan);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  color-scheme: dark;
+  caret-color: var(--cyan);
+  font: inherit;
+  font-size: 1.25rem; /* 16px or more: no zoom on focus */
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 0;
+  border-radius: var(--radius);
+}
+
+.or {
+  margin-top: 0.5rem;
+}
+
+.back {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--cyan);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+/* The plan */
+.plan {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  font-size: clamp(3.25rem, 2rem + 8vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cyan);
+}
+
+.figure small {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.sums {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.sums li {
+  padding-block: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.go {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}

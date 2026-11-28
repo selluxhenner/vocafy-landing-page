@@ -1,19 +1,17 @@
 import type { MetadataRoute } from "next"
 import { site } from "@/lib/site"
 
+// Written once at build time: the site is a static export.
+export const dynamic = "force-static"
+
 /**
- * robots.txt served at /robots.txt. Allows all well-behaved crawlers —
- * including AI answer engines (GPTBot, ClaudeBot, PerplexityBot, Google-Extended)
- * which power GEO/AEO visibility — and points to the sitemap.
+ * /robots.txt. All crawlers are welcome, the AI answer engines by name. Pages that should not
+ * be found (legal drafts, the page after paying, redirects) carry a noindex of their own.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      {
-        userAgent: "*",
-        allow: "/",
-      },
-      // Explicitly welcome AI crawlers for Generative/Answer Engine Optimization.
+      { userAgent: "*", allow: "/" },
       {
         userAgent: ["GPTBot", "ClaudeBot", "anthropic-ai", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended"],
         allow: "/",
