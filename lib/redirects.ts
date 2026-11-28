@@ -1,0 +1,16 @@
+/**
+ * Old English paths and where they point now. The site is a static export, so each entry
+ * becomes a small page with a canonical link and an instant client redirect; the matching
+ * nginx rules (301) are listed in the README for the server.
+ */
+export interface LegacyRedirect {
+  from: string
+  to: string
+}
+
+export const legacyRedirects: LegacyRedirect[] = [
+  { from: "/vocabulary-learning", to: "/vokabeln-lernen" },
+  { from: "/vocabulary-test", to: "/vokabeltest" },
+  { from: "/language-learning", to: "/sprachen-lernen" },
+  // Blog articles: added below, one line per old English slug.
+]
