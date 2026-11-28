@@ -47,7 +47,7 @@ export const datenschutz: LegalDoc = {
       paragraphs: [
         "Wir bearbeiten deine Daten, um Vocafy bereitzustellen: dein Konto zu führen, deine Listen und deinen Fortschritt zu speichern, dein Abo abzuwickeln und deine Fragen zu beantworten. Server-Logs brauchen wir, um den Betrieb sicherzustellen und Fehler und Missbrauch zu erkennen.",
         "Wir verkaufen keine Personendaten und zeigen in Vocafy keine Werbung.",
-        "Für Personen in der EU stützen wir die Bearbeitung auf folgende Grundlagen der DSGVO: die Erfüllung des Vertrags mit dir (Konto, Listen, Fortschritt, Abo), unser berechtigtes Interesse an einem sicheren Betrieb (Server-Logs), gesetzliche Pflichten (Aufbewahrung von Zahlungsbelegen) und deine Einwilligung (Messwerkzeuge und Pixel, siehe unten).",
+        "Für Personen in der EU stützen wir die Bearbeitung auf folgende Grundlagen der DSGVO: die Erfüllung des Vertrags mit dir (Konto, Listen, Fortschritt, Abo), unser berechtigtes Interesse an einem sicheren Betrieb (Server-Logs) und an einer Besuchsstatistik ohne Personendaten (eigene Messung, siehe unten), gesetzliche Pflichten (Aufbewahrung von Zahlungsbelegen) und deine Einwilligung (Pixel von TikTok und Meta, siehe unten).",
       ],
     },
     {
@@ -66,15 +66,24 @@ export const datenschutz: LegalDoc = {
     {
       heading: "Cookies und lokaler Speicher",
       paragraphs: [
-        "Die Website setzt ein eigenes Cookie mit dem Namen vy_trial. Es speichert das Datum, an dem deine Testphase begonnen hat, damit die Website weiss, wann die 14 Tage vorbei sind. Das Cookie enthält keinen Namen und keine E-Mail-Adresse und wird nur an vocafy.ch gesendet.",
+        "Die Website setzt ein eigenes Cookie mit dem Namen vy_trial, sobald du deine Testphase startest. Es speichert das Datum, an dem die Testphase begonnen hat, damit die Website weiss, wann die 14 Tage vorbei sind. Dazu kommt, falls bekannt, über welchen Kanal (zum Beispiel Instagram oder TikTok) und über welchen Beitrag du auf die Website gekommen bist. Das Cookie enthält keinen Namen und keine E-Mail-Adresse und wird nur an vocafy.ch und dessen Unteradressen wie app.vocafy.ch gesendet.",
+        "Für die Dauer deines Besuchs merkt sich die Website im Sitzungsspeicher deines Browsers, über welchen Link du gekommen bist. Dieser Eintrag verschwindet, wenn du den Tab schliesst.",
         "Den Eintrag im lokalen Speicher der App, mit dem du angemeldet bleibst, haben wir oben beschrieben.",
         "Du kannst Cookies und den lokalen Speicher in deinem Browser jederzeit löschen. Dann weiss die Website nicht mehr, wann deine Testphase begonnen hat, und die App meldet dich ab.",
       ],
     },
     {
-      heading: "Messwerkzeuge und Pixel von TikTok und Meta",
+      heading: "Eigene Besuchsmessung ohne Cookies",
       paragraphs: [
-        "Um zu sehen, ob unsere Beiträge und Anzeigen Besuche bringen, können wir auf der Website Messwerkzeuge sowie die Pixel von TikTok und von Meta (Facebook, Instagram) einsetzen. Diese Werkzeuge sind nur aktiv, wenn wir sie eingeschaltet haben, und auch dann erst, nachdem du im Hinweis zu Cookies zugestimmt hast. Ohne deine Zustimmung werden sie nicht geladen.",
+        "Wir zählen selbst, wie die Website genutzt wird: welche Seiten geöffnet werden, welche Knöpfe gedrückt werden, wie lange eine Seite sichtbar ist, ob ein Handy oder ein Computer verwendet wird und über welchen Kanal ein Besuch kommt. Diese Messung läuft auf unserem eigenen Server in Deutschland und nicht bei einem Drittanbieter.",
+        "Die Messung setzt kein Cookie und legt für sich nichts in deinem Browser ab. Deine IP-Adresse und die Kennung deines Browsers werden nicht gespeichert. Aus beiden bildet der Server eine Kennzahl, die nur einen Tag lang gilt und sich danach nicht mehr berechnen lässt. Damit können wir Besuche zählen, aber keine Person wiedererkennen. Was du in ein Feld tippst, wird nicht übertragen.",
+        "Wenn du Core kaufst, erhält der Bezahlvorgang eine zufällige Nummer. Mit ihr sehen wir, über welchen Kanal ein Kauf zustande kam. Deinen Namen, deine E-Mail-Adresse und deine Zahlungsdaten erhält die Messung nicht.",
+      ],
+    },
+    {
+      heading: "Pixel von TikTok und Meta",
+      paragraphs: [
+        "Um zu sehen, ob unsere Anzeigen Besuche bringen, können wir auf der Website die Pixel von TikTok und von Meta (Facebook, Instagram) einsetzen. Sie sind nur aktiv, wenn wir sie eingeschaltet haben, und auch dann erst, nachdem du im Hinweis zu Cookies zugestimmt hast. Ohne deine Zustimmung werden sie nicht geladen.",
         "Wenn sie aktiv sind und du zugestimmt hast, übermitteln sie Angaben über deinen Besuch an den jeweiligen Anbieter, zum Beispiel aufgerufene Seiten, Gerät, Browser und IP-Adresse. TikTok und Meta können diese Daten auch ausserhalb der Schweiz und der EU bearbeiten. Deine Zustimmung kannst du jederzeit mit Wirkung für die Zukunft widerrufen.",
       ],
     },
