@@ -873,7 +873,11 @@ b {
     align-items: start;
     column-gap: clamp(2rem, 5vw, 5rem);
     row-gap: 2rem;
-    padding-block: clamp(4rem, 12vh, 8rem) 3rem; /* owner, 28.11.2026: the opening sat too high */
+    /* owner, 28.11.2026: the opening sat too high. It now stands in the middle of the first screen
+       (screen height minus the 3.5rem header). */
+    min-height: calc(100svh - 3.5rem);
+    align-content: center;
+    padding-block: 3rem;
   }
 
   .hero h1 {
@@ -896,10 +900,10 @@ b {
   }
 
   /* On a wide screen the hexagon is drawn very large, so two long slanted lines cross the opening:
-     the corner sits below the demo and the action (owner, 28.11.2026: "put the middle part way down"),
+     the corner sits just below the demo, which stands in the middle of the first screen,
      one line leaves at the left edge, the other at the right. */
   .hero {
-    --band-peak: 34rem;
+    --band-peak: calc(50svh + 7rem);
   }
 
   .band {
