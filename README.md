@@ -137,6 +137,12 @@ server {
     location = /blog/vocabulary-learning-techniques  { return 301 /blog/lernmethoden-vokabeln; }
     location = /blog/best-ways-to-remember-new-words { return 301 /blog/neue-woerter-merken; }
     location = /blog/vocabulary-for-exam-preparation { return 301 /blog/vokabeln-pruefung-vorbereiten; }
+
+    # /preise/ -> /preise, only where the page exists (preise.html). Folders such as /app/ are left alone:
+    # nginx sends /app back to /app/, so redirecting those would loop.
+    location ~ ^(/[A-Za-z0-9/_.-]+)/$ {
+        if (-f $document_root$1.html) { return 301 $1$is_args$args; }
+    }
 }
 ```
 

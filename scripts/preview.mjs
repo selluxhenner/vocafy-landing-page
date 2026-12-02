@@ -34,7 +34,14 @@ async function isFile(path) {
 }
 
 createServer(async (req, res) => {
-  const pathname = decodeURIComponent(new URL(req.url ?? "/", "http://localhost").pathname)
+  const url = new URL(req.url ?? "/", "http://localhost")
+  const pathname = decodeURIComponent(url.pathname)
+  // /preise/ -> /preise where the page exists, as nginx does (see README).
+  if (/^\/[A-Za-z0-9/_.-]+\/$/.test(pathname) && (await isFile(join(root, `${pathname.slice(0, -1)}.html`)))) {
+    res.writeHead(301, { location: pathname.slice(0, -1) + url.search })
+    res.end()
+    return
+  }
   const safe = normalize(pathname).replace(/^(\.\.[/\\])+/, "")
   const candidates = [join(root, safe), join(root, `${safe}.html`), join(root, safe, "index.html")]
   for (const file of candidates) {
