@@ -6,7 +6,10 @@
  * German since the paid launch (November 2026). The four older articles keep their
  * first publication date; the old English slugs redirect (see lib/redirects.ts).
  */
+import { facts } from "./facts"
 import { routes } from "./site"
+
+const round = facts.roundSize
 
 export type Block =
   | { type: "p"; text: string }
@@ -42,7 +45,51 @@ export interface Article {
   intro: Block[]
   sections: ArticleSection[]
   related: RelatedLink[]
+  /** Questions from lib/faqs.ts (exact wording), shown under the article and in its FAQPage schema. */
+  faqs?: string[]
+  /** Studies behind the learning claims of the article, listed under it. */
+  sources?: RelatedLink[]
 }
+
+/** Studies the articles and answers rely on. Each link is the DOI of the published paper. */
+export const studies = {
+  roediger2006: {
+    label: "Roediger & Karpicke (2006): Test-Enhanced Learning. Psychological Science",
+    href: "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+  },
+  karpicke2008: {
+    label: "Karpicke & Roediger (2008): The Critical Importance of Retrieval for Learning. Science",
+    href: "https://doi.org/10.1126/science.1152408",
+  },
+  cepeda2006: {
+    label: "Cepeda et al. (2006): Distributed practice in verbal recall tasks. Psychological Bulletin",
+    href: "https://doi.org/10.1037/0033-2909.132.3.354",
+  },
+  dunlosky2013: {
+    label: "Dunlosky et al. (2013): Improving Students' Learning With Effective Learning Techniques. Psychological Science in the Public Interest",
+    href: "https://doi.org/10.1177/1529100612453266",
+  },
+  pashler2008: {
+    label: "Pashler et al. (2008): Learning Styles: Concepts and Evidence. Psychological Science in the Public Interest",
+    href: "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
+  },
+  gais2006: {
+    label: "Gais, Lucas & Born (2006): Sleep after learning aids memory recall. Learning & Memory",
+    href: "https://doi.org/10.1101/lm.132106",
+  },
+  diekelmann2010: {
+    label: "Diekelmann & Born (2010): The memory function of sleep. Nature Reviews Neuroscience",
+    href: "https://doi.org/10.1038/nrn2762",
+  },
+  murre2015: {
+    label: "Murre & Dros (2015): Replication and Analysis of Ebbinghaus' Forgetting Curve. PLOS ONE",
+    href: "https://doi.org/10.1371/journal.pone.0120644",
+  },
+  macleod2010: {
+    label: "MacLeod et al. (2010): The production effect. Journal of Experimental Psychology: Learning, Memory, and Cognition",
+    href: "https://doi.org/10.1037/a0018785",
+  },
+} satisfies Record<string, RelatedLink>
 
 function slugToPath(slug: string): string {
   return `${routes.blog}/${slug}`
@@ -68,16 +115,16 @@ export const articles: Article[] = [
   // ───────────────────────────────────────────────────────────────────────
   {
     slug: "vokabeln-schneller-lernen",
-    title: "Vokabeln schneller lernen: weniger Zeit, mehr bleibt hängen",
-    metaTitle: "Vokabeln schneller lernen: so sparst du Zeit",
+    title: "Vokabeln schnell lernen: weniger Zeit, mehr bleibt hängen",
+    metaTitle: "Vokabeln schnell lernen: 4 Gewohnheiten für den Test",
     description:
-      "Vokabeln schneller lernen heisst: abfragen statt lesen, kleine Runden, Fehler sofort korrigieren und auf mehrere Tage verteilen. So geht es konkret.",
+      "Vokabeln schnell lernen heisst: abfragen statt lesen, kleine Runden, Fehler sofort korrigieren und auf mehrere Tage verteilen. So geht es konkret.",
     excerpt:
       "Wer Vokabeln schneller lernen will, braucht keine längeren Abende. Vier Gewohnheiten sparen Zeit und bringen mehr in den Test.",
     datePublished: "2025-09-15",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-05",
     readingTimeMinutes: 5,
-    keywords: ["Vokabeln schneller lernen", "Vokabeln lernen Tipps", "schnell Vokabeln lernen", "Vokabeln lernen"],
+    keywords: ["Vokabeln schnell lernen", "Vokabeln schneller lernen", "schnell Vokabeln lernen", "am schnellsten Vokabeln lernen"],
     intro: [
       {
         type: "p",
@@ -204,26 +251,33 @@ export const articles: Article[] = [
       },
     ],
     related: [
+      { label: "Vokabeln lernen in Runden: der ganze Ablauf", href: routes.vocabularyLearning },
+      { label: "Wie viele Vokabeln pro Tag? So teilst du die Liste auf", href: `${routes.blog}/wie-viele-vokabeln-pro-tag` },
       { label: "Lernmethoden für Vokabeln", href: `${routes.blog}/lernmethoden-vokabeln` },
-      { label: "Neue Wörter merken", href: `${routes.blog}/neue-woerter-merken` },
-      { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
+      { label: "Vokabeln merken", href: `${routes.blog}/neue-woerter-merken` },
       { label: "Preise", href: routes.pricing },
     ],
+    faqs: [
+      "Wie lernt man am schnellsten Vokabeln für einen Test?",
+      "Bringt es etwas, Vokabeln fünfmal abzuschreiben, um sie zu lernen?",
+      "Ist es besser, jeden Tag ein bisschen Vokabeln zu lernen?",
+    ],
+    sources: [studies.karpicke2008, studies.cepeda2006],
   },
 
   // ───────────────────────────────────────────────────────────────────────
   {
     slug: "lernmethoden-vokabeln",
     title: "Lernmethoden für Vokabeln: was hilft und was nur so aussieht",
-    metaTitle: "Lernmethoden für Vokabeln: was im Test hilft",
+    metaTitle: "Lernmethoden für Vokabeln: 8 Tipps, die im Test helfen",
     description:
       "Welche Lernmethoden für Vokabeln wirken? Abfragen, Abstände, kleine Portionen, Sätze, Eselsbrücken. Und welche nur nach Lernen aussehen.",
     excerpt:
       "Markieren und fünfmal Lesen fühlen sich fleissig an. Diese Lernmethoden für Vokabeln bringen im Test mehr, und so setzt du sie um.",
     datePublished: "2025-10-02",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-05",
     readingTimeMinutes: 6,
-    keywords: ["Lernmethoden Vokabeln", "Vokabeln lernen Methoden", "Vokabeln lernen Tipps", "Lerntechniken"],
+    keywords: ["Lernmethoden Vokabeln", "Vokabeln lernen Methoden", "Vokabeln lernen Tipps", "Lerntechniken Vokabeln"],
     intro: [
       {
         type: "p",
@@ -362,26 +416,34 @@ export const articles: Article[] = [
       },
     ],
     related: [
-      { label: "Vokabeln schneller lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
+      { label: "Vokabeln lernen in Runden: der ganze Ablauf", href: routes.vocabularyLearning },
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Vokabeln schnell lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
       { label: "Vokabeln für die Prüfung lernen", href: `${routes.blog}/vokabeln-pruefung-vorbereiten` },
-      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
       { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
     ],
+    faqs: [
+      "Welche Methode ist am besten, um Vokabeln zu lernen?",
+      "Bringt Markieren oder mehrmaliges Lesen etwas beim Vokabeln lernen?",
+      "Sind digitale Karteikarten besser als Karteikarten aus Papier?",
+      "Muss ich Vokabeln so lernen, wie es zu meinem Lerntyp passt?",
+    ],
+    sources: [studies.dunlosky2013, studies.roediger2006, studies.pashler2008],
   },
 
   // ───────────────────────────────────────────────────────────────────────
   {
     slug: "neue-woerter-merken",
-    title: "Neue Wörter merken: so vergisst du sie nicht gleich wieder",
-    metaTitle: "Neue Wörter merken: so bleiben sie im Kopf",
+    title: "Vokabeln merken: so vergisst du neue Wörter nicht gleich wieder",
+    metaTitle: "Vokabeln merken: so vergisst du sie nicht wieder",
     description:
-      "Neue Wörter merken klappt, wenn du sie abrufst, mit Bekanntem verknüpfst, selbst schreibst und nach einer Nacht nochmals prüfst. So gehst du vor.",
+      "Vokabeln merken und nicht vergessen: abrufen statt lesen, mit Bekanntem verknüpfen, selbst schreiben, nach einer Nacht prüfen und mit Abstand wiederholen.",
     excerpt:
       "Ein neues Wort zu lernen ist leicht. Schwierig ist, es nächste Woche noch zu wissen. So bleiben neue Wörter im Kopf.",
     datePublished: "2025-10-20",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-05",
     readingTimeMinutes: 5,
-    keywords: ["neue Wörter merken", "Wörter merken", "Vokabeln merken", "Vokabeln vergessen"],
+    keywords: ["Vokabeln merken", "Vokabeln nicht vergessen", "neue Wörter merken", "Vokabeln vergessen"],
     intro: [
       {
         type: "p",
@@ -511,11 +573,18 @@ export const articles: Article[] = [
       },
     ],
     related: [
+      { label: "Vokabeln lernen in Runden: der ganze Ablauf", href: routes.vocabularyLearning },
+      { label: "Vokabeln schnell lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
       { label: "Falsche Freunde Englisch–Deutsch", href: `${routes.blog}/falsche-freunde-englisch-deutsch` },
-      { label: "Vokabeln schneller lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
-      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Englisch Vokabeln lernen", href: routes.languageLearning },
       { label: "Preise", href: routes.pricing },
     ],
+    faqs: [
+      "Wie lernt man Vokabeln so, dass man sie nicht vergisst?",
+      "Warum vergesse ich Vokabeln nach dem Test so schnell wieder?",
+      "Hilft es beim Merken, Vokabeln laut auszusprechen?",
+    ],
+    sources: [studies.murre2015, studies.cepeda2006, studies.karpicke2008, studies.macleod2010],
   },
 
   // ───────────────────────────────────────────────────────────────────────
@@ -528,9 +597,9 @@ export const articles: Article[] = [
     excerpt:
       "Semesterprüfung, Aufnahmeprüfung, viele Listen auf einmal: So planst du die Vokabeln rückwärts vom Prüfungstag und weisst jeden Tag, wo du stehst.",
     datePublished: "2025-11-08",
-    dateModified: "2026-11-28",
+    dateModified: "2026-12-05",
     readingTimeMinutes: 5,
-    keywords: ["Vokabeln Prüfung", "Vokabeln für Prüfung lernen", "Prüfungsvorbereitung Vokabeln", "Vokabeln wiederholen"],
+    keywords: ["Vokabeln für Prüfung lernen", "Vokabeln Prüfung", "Semesterprüfung Vokabeln", "viele Vokabeln lernen"],
     intro: [
       {
         type: "p",
@@ -672,11 +741,17 @@ export const articles: Article[] = [
       },
     ],
     related: [
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Wie viele Vokabeln pro Tag? So teilst du die Liste auf", href: `${routes.blog}/wie-viele-vokabeln-pro-tag` },
       { label: "Vokabeltest morgen: so lernst du heute Abend noch", href: `${routes.blog}/vokabeltest-morgen` },
       { label: "Lernmethoden für Vokabeln", href: `${routes.blog}/lernmethoden-vokabeln` },
-      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
       { label: "Preise", href: routes.pricing },
     ],
+    faqs: [
+      "Wie lerne ich viele Vokabeln für eine grosse Prüfung?",
+      "Wie früh sollte ich mit den Vokabeln für die Prüfung anfangen?",
+    ],
+    sources: [studies.cepeda2006, studies.roediger2006],
   },
 
   // ───────────────────────────────────────────────────────────────────────
@@ -689,6 +764,7 @@ export const articles: Article[] = [
     excerpt:
       "become heisst nicht bekommen, und ein gift will man gern haben. 20 falsche Freunde mit richtiger Übersetzung und Beispielsatz.",
     datePublished: "2026-11-28",
+    dateModified: "2026-12-05",
     readingTimeMinutes: 6,
     keywords: ["falsche Freunde Englisch", "falsche Freunde Englisch Deutsch", "false friends", "Englisch Vokabeln"],
     intro: [
@@ -805,10 +881,14 @@ export const articles: Article[] = [
       },
     ],
     related: [
-      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
-      { label: "Neue Wörter merken", href: `${routes.blog}/neue-woerter-merken` },
-      { label: "Vokabeltest morgen: so lernst du heute Abend noch", href: `${routes.blog}/vokabeltest-morgen` },
+      { label: "Englisch Vokabeln lernen: Schreibweise, Verben, Wendungen", href: routes.languageLearning },
+      { label: "Vokabeln merken", href: `${routes.blog}/neue-woerter-merken` },
+      { label: "Französisch Vokabeln lernen", href: `${routes.blog}/franzoesisch-vokabeln-lernen` },
       { label: "Preise", href: routes.pricing },
+    ],
+    faqs: [
+      "Was sind die häufigsten falschen Freunde zwischen Englisch und Deutsch?",
+      "Wie lernt man falsche Freunde, damit man sie im Test nicht verwechselt?",
     ],
   },
 
@@ -822,8 +902,9 @@ export const articles: Article[] = [
     excerpt:
       "Es ist Abend, morgen ist der Vokabeltest, und die Liste liegt noch im Rucksack. Mit diesem Plan holst du aus dem Abend das meiste heraus.",
     datePublished: "2026-11-28",
+    dateModified: "2026-12-05",
     readingTimeMinutes: 5,
-    keywords: ["Vokabeltest morgen", "Vokabeln lernen über Nacht", "Vokabeln schnell lernen", "Vokabeltest"],
+    keywords: ["Vokabeltest morgen", "Vokabeln lernen für Test morgen", "Vokabeln lernen über Nacht", "Vokabeln am Abend vorher lernen"],
     intro: [
       {
         type: "p",
@@ -937,12 +1018,344 @@ export const articles: Article[] = [
       },
     ],
     related: [
-      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
       { label: "Vokabeln für die Prüfung lernen", href: `${routes.blog}/vokabeln-pruefung-vorbereiten` },
-      { label: "Falsche Freunde Englisch–Deutsch", href: `${routes.blog}/falsche-freunde-englisch-deutsch` },
+      { label: "Wie viele Vokabeln pro Tag? So teilst du die Liste auf", href: `${routes.blog}/wie-viele-vokabeln-pro-tag` },
       { label: "Preise", href: routes.pricing },
     ],
+    faqs: [
+      "Wie lerne ich am besten Vokabeln für einen Test morgen?",
+      "Hilft es, Vokabeln direkt vor dem Schlafen zu lernen?",
+      "Soll ich die ganze Nacht durchlernen, wenn der Test morgen ist?",
+      "Was soll ich am Morgen vor dem Vokabeltest noch machen?",
+    ],
+    sources: [studies.gais2006, studies.diekelmann2010, studies.roediger2006],
   },
+
+  // ───────────────────────────────────────────────────────────────────────
+  {
+    slug: "wie-viele-vokabeln-pro-tag",
+    title: "Wie viele Vokabeln pro Tag? So teilst du deine Liste bis zum Test auf",
+    metaTitle: "Wie viele Vokabeln pro Tag? Ein Plan bis zum Test",
+    description:
+      "Wie viele Vokabeln pro Tag? Keine feste Zahl, aber eine Rechnung: Liste in Runden teilen, auf die Tage bis zum Test verteilen, den Vortag wiederholen.",
+    excerpt:
+      "Eine Zahl, die für alle stimmt, gibt es nicht. Eine Rechnung, die für deine Liste und deinen Testtermin stimmt, schon.",
+    datePublished: "2026-12-05",
+    readingTimeMinutes: 4,
+    keywords: ["wie viele Vokabeln pro Tag", "Vokabeln pro Tag lernen", "wie viele Vokabeln am Tag", "Vokabeln einteilen", "Lernplan Vokabeltest"],
+    intro: [
+      {
+        type: "p",
+        text: `Eine feste Zahl, die für alle stimmt, gibt es nicht. Wie viele Vokabeln du pro Tag schaffst, hängt davon ab, wie schwer die Wörter sind, wie viele du schon halb kennst und wie viel Zeit du hast. Verlässlicher als eine Zahl ist eine Rechnung: Teil die Liste in Runden von ${round} Wörtern, verteil die Runden auf die Tage bis zum Test, frag jeden Tag zuerst die Wörter vom Vortag ab und lass den letzten Tag für die Wiederholung frei.`,
+      },
+      {
+        type: "p",
+        text: "Unten steht, wie du das für deine Liste ausrechnest, woran du merkst, dass du zu viel auf einmal nimmst, und was du tust, wenn die Zeit knapp ist.",
+      },
+    ],
+    sections: [
+      {
+        id: "keine-feste-zahl",
+        heading: "Warum es keine feste Zahl gibt",
+        blocks: [
+          {
+            type: "p",
+            text: "Im Netz stehen viele Faustregeln für die Zahl neuer Wörter pro Tag. Sie unterscheiden sich stark, und keine passt auf jede Liste. Wörter aus einem Kapitel, das ihr im Unterricht schon gelesen habt, sind schneller gelernt als Wörter, die du noch nie gesehen hast. Ein unregelmässiges Verb mit drei Formen zählt eigentlich wie drei Wörter.",
+          },
+          {
+            type: "p",
+            text: "Dazu kommt: Die neuen Wörter sind nur die halbe Rechnung. Jedes neue Wort braucht in den Tagen danach Wiederholungen, bis es sitzt. Wer jeden Tag viele neue Wörter nimmt, hat bald mehr zu wiederholen, als in die Zeit passt.",
+          },
+        ],
+      },
+      {
+        id: "rechnung",
+        heading: "So rechnest du es für deine Liste aus",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "Zähl die Wörter auf deiner Liste. Unregelmässige Formen, die im Test gefragt werden, zählen als eigene Einträge.",
+              `Teil die Zahl durch ${round}. Das ist die Zahl der Runden, die du brauchst.`,
+              "Zähl die Tage bis zum Test und nimm den letzten Tag weg. Der gehört einem Test über die ganze Liste.",
+              "Teil die Runden durch die übrigen Tage und rund auf. Das ist deine Zahl neuer Runden pro Tag.",
+              "Fang jeden Tag mit einer kurzen Abfrage der Wörter vom Vortag an und lern erst dann neue.",
+            ],
+          },
+          {
+            type: "p",
+            text: `Ein Beispiel: Eine Liste mit ${6 * round} Wörtern sind 6 Runden. Der Test ist in vier Tagen. Den vierten Tag hältst du frei, bleiben drei Tage, also zwei neue Runden pro Tag. Am zweiten und dritten Tag fragst du zuerst die Runden vom Vortag ab, am vierten Tag machst du einen Test über alles und lernst nur noch die Fehler.`,
+          },
+          {
+            type: "p",
+            text: "Auf vocafy.ch/start rechnet Vocafy das für dich aus: Du gibst die Anzahl Wörter und das Datum deines Tests ein und siehst, wie viele Runden das pro Tag sind.",
+          },
+        ],
+      },
+      {
+        id: "zu-viel",
+        heading: "Woran du merkst, dass es zu viel ist",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "Die Wörter vom Vortag sind am nächsten Morgen grösstenteils weg.",
+              "Du verwechselst Wörter, die du am selben Tag gelernt hast, zum Beispiel zwei ähnliche Verben.",
+              "Eine Runde dauert immer länger, weil dieselben Wörter immer wieder falsch kommen.",
+              "Für die Abfrage vom Vortag bleibt keine Zeit mehr.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Dann nimm am nächsten Tag weniger neue Wörter und wiederhol mehr. Wenn die Wörter vom Vortag sitzen, darfst du mehr nehmen. So findest du nach ein paar Tagen selbst heraus, wie viel für dich passt.",
+          },
+        ],
+      },
+      {
+        id: "wiederholen-zaehlt",
+        heading: "Wiederholen zählt mehr als neue Wörter",
+        blocks: [
+          {
+            type: "p",
+            text: "Dieselbe Lernzeit auf mehrere Tage verteilt hält deutlich länger als eine lange Einheit am Stück. Eine grosse Auswertung von Studien zum verteilten Lernen zeigt ausserdem: Je länger du die Wörter behalten willst, desto grösser dürfen die Abstände sein. Für einen Vokabeltest in ein paar Tagen reicht ein Tag Abstand. Für eine Semesterprüfung lohnen sich Wiederholungen nach ein paar Tagen und nach einer Woche.",
+          },
+          {
+            type: "p",
+            text: "Wiederholen heisst dabei abfragen, nicht durchlesen. Das zeigen Versuche mit Wortpaaren aus einer Fremdsprache: Wer sich immer wieder selbst testete, wusste eine Woche später deutlich mehr als wer die Paare nur wieder las.",
+          },
+        ],
+      },
+      {
+        id: "wenig-zeit",
+        heading: "Wenn der Test schon bald ist",
+        blocks: [
+          {
+            type: "p",
+            text: "Bleibt nur ein Tag oder ein Abend, gilt die Rechnung trotzdem, nur enger: Mach zuerst einen Test über die ganze Liste und lern danach nur die Wörter, die falsch waren. So zählst du nur die Wörter, die dir wirklich fehlen. Wie so ein Abend aussieht, steht im Artikel «Vokabeltest morgen: so lernst du heute Abend noch».",
+          },
+        ],
+      },
+      {
+        id: "mit-vocafy",
+        heading: "Wie Vocafy beim Einteilen hilft",
+        blocks: [
+          {
+            type: "p",
+            text: `In Vocafy hat eine Runde im Modus Study ${round} Wörter. Neue und falsche Wörter kommen vor denen, die schon sitzen, darum fängt jede Runde dort an, wo du noch Fehler machst. In der Wortliste zeigt ein Symbol pro Wort, wie es steht, und der Filter «N.l.» zeigt nur die Wörter, die du noch nicht gelernt hast.`,
+          },
+          {
+            type: "p",
+            text: "Was Vocafy nicht macht: Es plant keine Wiederholungen auf bestimmte Tage. Wann du zurückkommst, entscheidest du selbst, zum Beispiel mit dem Plan aus der Rechnung oben.",
+          },
+        ],
+      },
+    ],
+    related: [
+      { label: "Vokabeln lernen in Runden: der ganze Ablauf", href: routes.vocabularyLearning },
+      { label: "Vokabeltest morgen: so lernst du heute Abend noch", href: `${routes.blog}/vokabeltest-morgen` },
+      { label: "Vokabeln für die Prüfung lernen", href: `${routes.blog}/vokabeln-pruefung-vorbereiten` },
+      { label: "Preise", href: routes.pricing },
+    ],
+    faqs: [
+      "Wie viele neue Vokabeln sollte man pro Tag lernen?",
+      "Wie viele Vokabeln kann man in einer Stunde lernen?",
+      "Wie teile ich eine lange Vokabelliste bis zum Test auf?",
+    ],
+    sources: [studies.cepeda2006, studies.karpicke2008],
+  },
+
+  // ───────────────────────────────────────────────────────────────────────
+  {
+    slug: "franzoesisch-vokabeln-lernen",
+    title: "Französisch Vokabeln lernen: Artikel, Akzente und Verben richtig üben",
+    metaTitle: "Französisch Vokabeln lernen: Artikel, Akzente, Verben",
+    description:
+      "Französisch Vokabeln lernen: Nomen mit Artikel, Akzente, Verben mit Präposition und gleich klingende Wörter. Dazu Akzente tippen auf der Schweizer Tastatur.",
+    excerpt:
+      "Das Auto ist im Französisch weiblich, ou ist nicht où, und vert, verre und vers klingen gleich. So lernst du das von Anfang an mit.",
+    datePublished: "2026-12-05",
+    readingTimeMinutes: 6,
+    keywords: ["Französisch Vokabeln lernen", "Französisch Vokabeln", "französische Akzente", "Französisch Artikel lernen", "Französisch Vokabeltest"],
+    intro: [
+      {
+        type: "p",
+        text: "Französisch Vokabeln lernst du am besten so, wie sie im Test richtig sind: jedes Nomen mit Artikel, jedes Wort mit seinen Akzenten, jedes Verb mit der Präposition und den Formen, die gefragt werden. Wer nur «voiture: Auto» lernt, weiss im Test nicht, ob es le oder la heisst. Darum gehört all das von Anfang an in deine Liste.",
+      },
+      {
+        type: "p",
+        text: "Dazu kommen zwei Dinge, die im Englisch seltener stören: Wörter, die gleich klingen, aber verschieden geschrieben werden, und Buchstaben, die man schreibt, aber nicht hört.",
+      },
+    ],
+    sections: [
+      {
+        id: "artikel",
+        heading: "Nomen immer mit Artikel",
+        blocks: [
+          {
+            type: "p",
+            text: "Ob ein Nomen männlich oder weiblich ist, lässt sich selten erraten, und es stimmt oft nicht mit dem Deutschen überein:",
+          },
+          {
+            type: "ul",
+            items: [
+              "la voiture ist weiblich, das Auto sächlich.",
+              "le soleil ist männlich, die Sonne weiblich.",
+              "la mer ist weiblich, das Meer sächlich.",
+              "le pont ist männlich, die Brücke weiblich.",
+              "la dent ist weiblich, der Zahn männlich.",
+              "le lait ist männlich, die Milch weiblich.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Lern darum nie voiture allein, immer la voiture. Bei Wörtern, die mit einem Vokal oder einem stummen h beginnen, verrät l' das Geschlecht nicht: l'école kann alles sein. Schreib in solchen Fällen une école oder un hôtel in die Liste, dann lernst du das Geschlecht mit.",
+          },
+        ],
+      },
+      {
+        id: "akzente",
+        heading: "Akzente gehören zum Wort",
+        blocks: [
+          {
+            type: "p",
+            text: "Im Französisch ist der Akzent ein Teil des Wortes, und manchmal ändert er die Bedeutung:",
+          },
+          {
+            type: "ul",
+            items: [
+              "ou heisst oder, où heisst wo.",
+              "a ist eine Form von avoir (er hat), à heisst nach, in oder zu.",
+              "la heisst die, là heisst dort.",
+              "du heisst vom oder des, dû ist das Partizip von devoir.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Ob ein fehlender Akzent im Test als Fehler zählt, entscheidet deine Lehrperson. Lern die Akzente trotzdem von Anfang an mit, denn eine falsch gelernte Form später zu ändern, kostet mehr Zeit.",
+          },
+        ],
+      },
+      {
+        id: "tastatur",
+        heading: "Akzente tippen auf der Schweizer Tastatur",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "é, à und è: Umschalttaste und ö, ä oder ü.",
+              "ç: Umschalttaste und 4.",
+              "ê, â, î, ô und û: zuerst die Taste ^, dann den Buchstaben.",
+              "ù: Umschalttaste und die Taste ^, dann u.",
+              "Am Handy: den Buchstaben gedrückt halten, bis die Auswahl mit den Akzenten erscheint.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Am Anfang geht das langsam. Nach ein paar Listen tippst du die Akzente, ohne nachzudenken.",
+          },
+        ],
+      },
+      {
+        id: "gleich-klingend",
+        heading: "Gleich klingen, anders schreiben",
+        blocks: [
+          {
+            type: "p",
+            text: "Viele französische Wörter klingen gleich und werden verschieden geschrieben. Im Diktat oder im Vokabeltest musst du die richtige Form wählen:",
+          },
+          {
+            type: "ul",
+            items: [
+              "vert (grün), verre (Glas), vers (gegen, nach), ver (Wurm)",
+              "cent (hundert), sans (ohne), sang (Blut)",
+              "mer (Meer), mère (Mutter), maire (Bürgermeister)",
+              "cour (Hof), cours (Kurs, Unterricht), court (kurz)",
+            ],
+          },
+          {
+            type: "p",
+            text: "Lern solche Wörter mit einem kurzen Beispiel, etwa «un verre d'eau» für das Glas. Ein Wort im Satz ist leichter zu unterscheiden als ein Wort allein.",
+          },
+        ],
+      },
+      {
+        id: "stumme-buchstaben",
+        heading: "Buchstaben, die man nicht hört",
+        blocks: [
+          {
+            type: "p",
+            text: "Viele Endungen schreibt man, spricht sie aber nicht aus: das t in petit, das s in temps, das x in prix. Wer ein Wort nur hört oder liest, vergisst sie leicht. Hier hilft nur Schreiben: Tipp oder schreib jedes Wort selbst, und schreib es nach einem Fehler sofort richtig hin.",
+          },
+        ],
+      },
+      {
+        id: "verben",
+        heading: "Verben mit ihren Formen und ihrer Präposition",
+        blocks: [
+          {
+            type: "p",
+            text: "Bei Verben reicht der Infinitiv selten. Unregelmässige Verben wie être, avoir, aller und faire lernst du mit den Formen, die ihr im Unterricht behandelt habt, und zwar mit einem Eintrag pro Form:",
+          },
+          {
+            type: "ul",
+            items: [
+              "«être, je» mit der Lösung «suis»",
+              "«aller, nous» mit der Lösung «allons»",
+              "«faire, ils» mit der Lösung «font»",
+            ],
+          },
+          {
+            type: "p",
+            text: "Viele Verben brauchen eine bestimmte Präposition, die im Deutschen anders ist: penser à (denken an), jouer au football (Fussball spielen), jouer du piano (Klavier spielen), s'intéresser à (sich interessieren für). Lern die Präposition mit, sonst fehlt sie dir im Satz.",
+          },
+        ],
+      },
+      {
+        id: "so-lernst-du",
+        heading: "So lernst du eine Französischliste",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "Schreib die Liste vollständig: Artikel, Akzente und die gefragten Formen genau wie im Buch.",
+              `Lern sie in Runden von ${round} Wörtern und schreib jedes Wort aus dem Kopf, bevor du die Lösung siehst.`,
+              "Schreib jeden Fehler sofort richtig hin, mit Akzent.",
+              "Frag die Liste am nächsten Tag nochmals ab, zum Schluss von Deutsch nach Französisch.",
+              "Lern die Wörter, die du immer wieder falsch schreibst, mit einem Beispielsatz.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mit-vocafy",
+        heading: "Wie Vocafy dabei hilft",
+        blocks: [
+          {
+            type: "p",
+            text: "In Vocafy zählen Akzente sowie Gross- und Kleinschreibung. Tippst du ecole statt école, ist die Antwort falsch, und du tippst das Wort mit Akzent nach, bevor es weitergeht. Die falschen Buchstaben färbt Vocafy rot, so siehst du, ob nur der Akzent fehlte. Wenn du die Artikel in die Liste schreibst, fragt Vocafy sie automatisch mit ab.",
+          },
+          {
+            type: "p",
+            text: "Achte darauf, dass in jedem Eintrag nur eine Lösung steht, denn Vocafy vergleicht die ganze Antwort Zeichen für Zeichen. Gilt eine andere Antwort in deinem Unterricht auch, nimmst du den Fehler mit «Despite Correct» zurück. Die Oberfläche der App ist auf Englisch.",
+          },
+        ],
+      },
+    ],
+    related: [
+      { label: "Vokabeln lernen in Runden: der ganze Ablauf", href: routes.vocabularyLearning },
+      { label: "Englisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Preise", href: routes.pricing },
+    ],
+    faqs: [
+      "Wie lerne ich am besten Französisch Vokabeln für die Schule?",
+      "Muss ich bei Französisch Vokabeln den Artikel immer mitlernen?",
+      "Zählen fehlende Akzente im Französisch-Vokabeltest als Fehler?",
+      "Wie tippe ich französische Akzente auf der Schweizer Tastatur?",
+    ],
+  },
+
 ]
 
 export function getArticle(slug: string): Article | undefined {
