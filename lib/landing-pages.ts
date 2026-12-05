@@ -4,11 +4,17 @@
  * subsets from the shared FAQ source so the FAQPage schema stays consistent site-wide.
  *
  * Landing pages are concise (~500–800 words) and scannable; the long-form content
- * lives in the blog. Every product statement is checked against the app as it is
+ * lives in the blog.
+ *
+ * One search topic per page (December 2026), so no two pages compete for the same query:
+ *  /vokabeln-lernen     "Vokabeln lernen", "wie lernt man am besten Vokabeln"
+ *  /vokabeltest         "Vokabeltest üben / vorbereiten", "Vokabeln abfragen"
+ *  /sprachen-lernen     "Englisch Vokabeln lernen" (Französisch has its own article)
+ *  /quizlet-alternative "Quizlet Alternative"
+ * The home page holds "Vokabeltrainer", the articles hold the narrower topics (see lib/blog.ts). Every product statement is checked against the app as it is
  * today (Vocafy 3.0); prices come from lib/billing.ts, other numbers from lib/facts.ts.
  */
 import type { Block } from "./blog"
-import type { FaqCategory } from "./faqs"
 import { routes } from "./site"
 
 export interface LandingSection {
@@ -28,7 +34,8 @@ export interface LandingPage {
   keywords: string[]
   intro: Block[]
   sections: LandingSection[]
-  faqCategories: FaqCategory[]
+  /** Questions from lib/faqs.ts, by their exact wording. Each question belongs to one page only. */
+  faqs: string[]
   related: { label: string; href: string }[]
   ctaTitle: string
   ctaDescription: string
@@ -41,11 +48,11 @@ export const landingPagesContent: LandingPage[] = [
     path: routes.vocabularyLearning,
     eyebrow: "Vokabeln lernen",
     h1: "Vokabeln lernen, die im Test noch da sind",
-    lead: "Vokabeln bleiben, wenn du sie aus dem Kopf holst statt sie zu lesen. Tipp jedes Wort selbst, tipp Fehler sofort richtig nach und lern in kleinen Runden an mehreren Tagen.",
-    metaTitle: "Vokabeln lernen: so hält die Liste bis zum Test",
+    lead: "Wie lernt man am besten Vokabeln? Indem du sie aus dem Kopf holst, statt sie zu lesen. Schreib jedes Wort selbst, schreib Fehler sofort richtig nach und lern in kleinen Runden an mehreren Tagen.",
+    metaTitle: "Vokabeln lernen: so bleiben sie bis zum Test",
     description:
-      "Vokabeln lernen mit Abfragen statt Lesen: Wort tippen, Fehler richtig nachtippen, Runden mit 8 Wörtern. So hält deine Liste bis zum Test.",
-    keywords: ["Vokabeln lernen", "Vokabeln lernen online", "Vokabeltrainer", "Vokabeln üben", "Wörter lernen"],
+      "Wie lernt man am besten Vokabeln? Abfragen statt lesen, Fehler sofort richtig nachschreiben, Runden mit 8 Wörtern, mehrere Tage. Mit App oder auf Papier.",
+    keywords: ["Vokabeln lernen", "wie lernt man am besten Vokabeln", "Vokabeln lernen online", "Vokabeln üben", "Wörter lernen"],
     intro: [
       {
         type: "p",
@@ -133,12 +140,21 @@ export const landingPagesContent: LandingPage[] = [
         ],
       },
     ],
-    faqCategories: ["vocabulary-learning", "study-techniques"],
+    faqs: [
+      "Wie lernt man am besten Vokabeln für die Schule?",
+      "Kann man Vokabeln auch ohne App gut lernen?",
+      "Was ist aktives Abrufen beim Vokabeln lernen?",
+      "Wie lerne ich mit Vocafy Vokabeln?",
+      "Was passiert in Vocafy, wenn ich ein Wort falsch tippe?",
+      "Wiederholt Vocafy die Wörter nach einem Zeitplan?",
+      "Wie sehe ich in Vocafy meinen Fortschritt?",
+    ],
     related: [
-      { label: "Vokabeln schneller lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
-      { label: "Lernmethoden für Vokabeln", href: `${routes.blog}/lernmethoden-vokabeln` },
-      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
-      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Wie viele Vokabeln pro Tag? So teilst du die Liste auf", href: `${routes.blog}/wie-viele-vokabeln-pro-tag` },
+      { label: "Lernmethoden für Vokabeln: was hilft und was nur so aussieht", href: `${routes.blog}/lernmethoden-vokabeln` },
+      { label: "Vokabeln schnell lernen", href: `${routes.blog}/vokabeln-schneller-lernen` },
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Englisch Vokabeln lernen", href: routes.languageLearning },
       { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
       { label: "Preise", href: routes.pricing },
       { label: "Wie Vocafy entstanden ist", href: routes.story },
@@ -153,12 +169,12 @@ export const landingPagesContent: LandingPage[] = [
     slug: "vocabulary-test",
     path: routes.vocabularyTest,
     eyebrow: "Vokabeltest",
-    h1: "Vokabeltest: frag dich selbst ab, bevor es die Lehrperson tut",
+    h1: "Vokabeltest üben: frag dich selbst ab, bevor es die Lehrperson tut",
     lead: "Die beste Vorbereitung auf einen Vokabeltest ist ein Vokabeltest. Frag dich so ab, wie die Lehrperson fragt: ohne Hilfe, schriftlich und in der richtigen Richtung.",
     metaTitle: "Vokabeltest üben: Vokabeln abfragen ohne Partner",
     description:
-      "Vokabeltest zu Hause üben: Vokabeln abfragen wie im Test, Fehler finden und gezielt nachlernen. Mit einem Ablauf für den Abend vor dem Test.",
-    keywords: ["Vokabeltest", "Vokabeln abfragen", "Vokabeltest üben", "Vokabeln abfragen online", "Vokabeltest vorbereiten"],
+      "Vokabeltest üben und vorbereiten: Vokabeln zu Hause abfragen wie im Test, Fehler finden, gezielt nachlernen. Mit Plan ab drei Tagen vor dem Test.",
+    keywords: ["Vokabeltest üben", "Vokabeltest vorbereiten", "Vokabeln abfragen", "Vokabeln abfragen online", "Vokabeltest"],
     intro: [
       {
         type: "p",
@@ -248,12 +264,20 @@ export const landingPagesContent: LandingPage[] = [
         ],
       },
     ],
-    faqCategories: ["vocabulary-tests", "exam-preparation"],
+    faqs: [
+      "Wie bereite ich mich auf einen Vokabeltest vor?",
+      "Wie viele Tage vor dem Vokabeltest sollte ich anfangen zu lernen?",
+      "Wie kann ich Vokabeln abfragen, wenn niemand mich abfragt?",
+      "Soll ich Vokabeln von Deutsch nach Englisch oder umgekehrt üben?",
+      "Wie lange dauert es, eine Vokabelliste zu lernen?",
+      "Woran merke ich, dass ich für den Vokabeltest bereit bin?",
+      "Wie funktioniert der Test-Modus in Vocafy?",
+    ],
     related: [
       { label: "Vokabeltest morgen: so lernst du heute Abend noch", href: `${routes.blog}/vokabeltest-morgen` },
       { label: "Vokabeln für die Prüfung lernen", href: `${routes.blog}/vokabeln-pruefung-vorbereiten` },
       { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
-      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
+      { label: "Englisch Vokabeln lernen", href: routes.languageLearning },
       { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
       { label: "Preise", href: routes.pricing },
       { label: "Wie Vocafy entstanden ist", href: routes.story },
@@ -263,27 +287,27 @@ export const landingPagesContent: LandingPage[] = [
       "Leg die Liste an, mach einen Test und lern die Fehler in Runden nach. Du testest Vocafy 14 Tage, ohne Zahlungsdaten anzugeben.",
   },
 
-  // ── /sprachen-lernen ─────────────────────────────────────────────────────
+  // ── /sprachen-lernen (Englisch; Französisch hat einen eigenen Artikel) ──
   {
     slug: "language-learning",
     path: routes.languageLearning,
-    eyebrow: "Englisch und Französisch",
-    h1: "Englisch und Französisch Vokabeln lernen, ohne in die üblichen Fallen zu tappen",
-    lead: "Im Englisch kosten falsche Freunde und Schreibweisen Punkte, im Französisch Akzente und der Artikel. Lern diese Dinge von Anfang an mit, dann musst du sie vor dem Test nicht neu lernen.",
-    metaTitle: "Englisch & Französisch Vokabeln lernen: die Fallen",
+    eyebrow: "Englisch Vokabeln",
+    h1: "Englisch Vokabeln lernen, ohne in die üblichen Fallen zu tappen",
+    lead: "Im Englisch kosten vor allem zwei Dinge Punkte: Wörter, die wie deutsche aussehen, und Wörter, die man anders schreibt, als man sie hört. Lern beides von Anfang an mit, dann musst du es vor dem Test nicht neu lernen.",
+    metaTitle: "Englisch Vokabeln lernen: die typischen Fallen",
     description:
-      "Englisch Vokabeln lernen ohne falsche Freunde, Französisch Vokabeln lernen mit Akzent und Artikel. Was in Schultests am meisten Punkte kostet.",
+      "Englisch Vokabeln lernen für die Schule: falsche Freunde, schwierige Schreibweisen, unregelmässige Verben und feste Wendungen. So übst du sie richtig.",
     keywords: [
       "Englisch Vokabeln lernen",
-      "Französisch Vokabeln lernen",
+      "Englisch Vokabeln",
       "falsche Freunde Englisch",
-      "Französisch Akzente",
-      "Sprachen lernen Schule",
+      "unregelmässige Verben Englisch",
+      "englische Schreibweise",
     ],
     intro: [
       {
         type: "p",
-        text: "Kurz gesagt: Lern im Englisch jedes Wort mit der genauen Schreibweise und pass bei Wörtern auf, die wie deutsche aussehen. Lern im Französisch jedes Nomen mit Artikel und jedes Wort mit seinen Akzenten. Schreib beides so in deine Liste, wie es im Test richtig ist, dann übst du von Anfang an die richtige Form.",
+        text: "Kurz gesagt: Lern jedes englische Wort mit der genauen Schreibweise, pass bei Wörtern auf, die wie deutsche aussehen, und lern unregelmässige Verben und feste Wendungen als Ganzes. Schreib alles so in deine Liste, wie es im Test richtig ist, und frag dich schriftlich ab, zum Schluss von Deutsch nach Englisch.",
       },
     ],
     sections: [
@@ -322,30 +346,45 @@ export const landingPagesContent: LandingPage[] = [
         ],
       },
       {
-        id: "franzoesisch-akzente",
-        heading: "Französisch: Akzente gehören zum Wort",
+        id: "unregelmaessige-verben",
+        heading: "Englisch: unregelmässige Verben, jede Form ein Eintrag",
         blocks: [
           {
             type: "p",
-            text: "Im Französisch ist der Akzent ein Teil des Wortes. «ou» heisst oder, «où» heisst wo. «a» ist eine Form von avoir (er hat), «à» heisst nach, in oder zu. Fehlt der Akzent, gibt es im Test meist einen Abzug. Darum gehören die Akzente in deine Liste, genau so wie im Buch.",
+            text: "Im Test wird oft nach der Vergangenheit gefragt, und genau dort passieren die Fehler. Lern darum zu jedem Verb alle Formen, also go, went, gone. In einer Wortliste geht das am besten mit einem Eintrag pro Form:",
+          },
+          {
+            type: "ul",
+            items: [
+              "«go, simple past» mit der Lösung «went»",
+              "«go, past participle» mit der Lösung «gone»",
+              "«buy, simple past» mit der Lösung «bought»",
+              "«write, past participle» mit der Lösung «written»",
+            ],
           },
           {
             type: "p",
-            text: "Auf einer Schweizer Tastatur liegen é, à und è mit der Umschalttaste auf den Tasten von ö, ä und ü. Am Handy hältst du den Buchstaben gedrückt, bis die Auswahl mit den Akzenten erscheint.",
+            text: "So ist jede Antwort entweder ganz richtig oder falsch, und du siehst genau, welche Form noch fehlt.",
           },
         ],
       },
       {
-        id: "franzoesisch-artikel",
-        heading: "Französisch: Nomen immer mit Artikel",
+        id: "wendungen",
+        heading: "Englisch: Wendungen als Ganzes lernen",
         blocks: [
           {
             type: "p",
-            text: "Ob ein Nomen männlich oder weiblich ist, lässt sich selten erraten, und es stimmt oft nicht mit dem Deutschen überein. «la table» ist weiblich, obwohl es der Tisch heisst. «le lait» ist männlich, die Milch auf Deutsch weiblich. Lern darum nie «table» allein, immer «la table».",
+            text: "Viele englische Wörter gehören zu einem bestimmten Partner. Man sagt make a decision, nicht do a decision, und take a photo statt make a photo. Bei Verben mit einer kleinen Ergänzung ändert sich oft die ganze Bedeutung: look after heisst aufpassen auf, give up heisst aufgeben, find out heisst herausfinden. Schreib solche Wendungen als Ganzes in die Liste, nicht Wort für Wort.",
           },
+        ],
+      },
+      {
+        id: "und-franzoesisch",
+        heading: "Und Französisch?",
+        blocks: [
           {
             type: "p",
-            text: "Bei Wörtern, die mit einem Vokal beginnen, verrät l' das Geschlecht nicht: «l'école» kann alles sein. Schreib in solchen Fällen «une école» in die Liste, dann lernst du das Geschlecht mit.",
+            text: "Im Französisch sind es andere Fallen: der Artikel, der selten zum Deutschen passt, Akzente, die zum Wort gehören, und Wörter, die gleich klingen, aber anders geschrieben werden. Wie du damit umgehst und wie du Akzente auf der Schweizer Tastatur tippst, steht im Artikel «Französisch Vokabeln lernen».",
           },
         ],
       },
@@ -355,7 +394,7 @@ export const landingPagesContent: LandingPage[] = [
         blocks: [
           {
             type: "p",
-            text: "In Vocafy zählen Akzente und Gross- und Kleinschreibung. Tippst du «ecole» statt «école», ist die Antwort falsch, und du tippst das Wort mit Akzent nach, bevor es weitergeht. Die falschen Buchstaben färbt Vocafy rot, so siehst du genau, wo der Fehler war. Wenn du die Artikel in die Liste schreibst, fragt Vocafy sie automatisch mit ab.",
+            text: "In Vocafy zählt jeder Buchstabe, auch Gross- und Kleinschreibung. Tippst du «recieve» statt «receive», ist die Antwort falsch, und du tippst das Wort richtig nach, bevor es weitergeht. Die falschen Buchstaben färbt Vocafy rot, so siehst du genau, wo der Fehler war. Bei falschen Freunden hilft das besonders: Die falsche Gewohnheit wird sofort durch die richtige ersetzt.",
           },
           {
             type: "p",
@@ -364,19 +403,25 @@ export const landingPagesContent: LandingPage[] = [
         ],
       },
     ],
-    faqCategories: ["language-learning", "online-learning", "flashcards"],
+    faqs: [
+      "Wie lerne ich am besten Englisch Vokabeln für die Schule?",
+      "Wie merke ich mir, wie man englische Wörter richtig schreibt?",
+      "Britische oder amerikanische Schreibweise: was gilt im Englischtest?",
+      "Welche Sprachen kann ich mit Vocafy lernen?",
+      "Kann ich Wortlisten mit meiner Klasse teilen?",
+    ],
     related: [
       { label: "Falsche Freunde Englisch–Deutsch: 20 Wörter", href: `${routes.blog}/falsche-freunde-englisch-deutsch` },
-      { label: "Neue Wörter merken", href: `${routes.blog}/neue-woerter-merken` },
+      { label: "Französisch Vokabeln lernen: Artikel, Akzente, Verben", href: `${routes.blog}/franzoesisch-vokabeln-lernen` },
       { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
-      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
       { label: "Vocafy als Quizlet-Alternative", href: routes.quizletAlternative },
       { label: "Preise", href: routes.pricing },
       { label: "Wie Vocafy entstanden ist", href: routes.story },
     ],
-    ctaTitle: "Leg deine Englisch- oder Französischliste an",
+    ctaTitle: "Leg deine Englischliste an",
     ctaDescription:
-      "Schreib die Wörter mit Artikel und Akzenten in die Liste und lern sie in Runden mit 8 Wörtern. Du testest 14 Tage, ohne Zahlungsdaten anzugeben.",
+      "Schreib die Wörter mit der Schreibweise aus dem Buch in die Liste und lern sie in Runden mit 8 Wörtern. Du testest 14 Tage, ohne Zahlungsdaten anzugeben.",
   },
 
   // ── /quizlet-alternative ─────────────────────────────────────────────────
@@ -386,9 +431,9 @@ export const landingPagesContent: LandingPage[] = [
     eyebrow: "Quizlet-Alternative",
     h1: "Vocafy als Quizlet-Alternative: was gleich ist und was nicht",
     lead: "Vocafy ist eine Quizlet-Alternative für Schülerinnen und Schüler, die ihre eigenen Listen aus dem Unterricht lernen. Der grösste Unterschied: Ein falsch getipptes Wort tippst du in Vocafy richtig nach, bevor es weitergeht.",
-    metaTitle: "Quizlet Alternative: Vocafy im fairen Vergleich",
+    metaTitle: "Quizlet Alternative für die Schule: der Vergleich",
     description:
-      "Quizlet Alternative für die Schule: Was bei Vocafy gleich ist, wo es anders lernt (Fehler nachtippen) und wo Quizlet vorne liegt. Mit Preisen.",
+      "Quizlet Alternative für die Schule: was bei Vocafy gleich ist, wo es anders lernt (Fehler nachtippen), wo Quizlet vorne liegt und was beides kostet.",
     keywords: ["Quizlet Alternative", "Alternative zu Quizlet", "Quizlet Vergleich", "Vokabeltrainer", "Karteikarten online"],
     intro: [
       {
@@ -487,12 +532,19 @@ export const landingPagesContent: LandingPage[] = [
         ],
       },
     ],
-    faqCategories: ["product", "vocabulary-practice"],
+    faqs: [
+      "Was ist eine gute Alternative zu Quizlet für die Schule?",
+      "Kann ich meine Lernsets aus Quizlet in Vocafy übernehmen?",
+      "Was ist Vocafy?",
+      "Welche Lernmodi hat Vocafy?",
+      "Hat Vocafy Karteikarten?",
+      "Brauche ich ein Konto für Vocafy?",
+    ],
     related: [
+      { label: "Lernmethoden für Vokabeln: was hilft und was nur so aussieht", href: `${routes.blog}/lernmethoden-vokabeln` },
       { label: "Vokabeln lernen in Runden", href: routes.vocabularyLearning },
-      { label: "Vokabeltest: dich selbst abfragen", href: routes.vocabularyTest },
-      { label: "Englisch und Französisch Vokabeln lernen", href: routes.languageLearning },
-      { label: "Lernmethoden für Vokabeln", href: `${routes.blog}/lernmethoden-vokabeln` },
+      { label: "Vokabeltest üben: dich selbst abfragen", href: routes.vocabularyTest },
+      { label: "Englisch Vokabeln lernen", href: routes.languageLearning },
       { label: "Preise", href: routes.pricing },
       { label: "Wie Vocafy entstanden ist", href: routes.story },
     ],

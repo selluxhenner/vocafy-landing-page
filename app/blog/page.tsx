@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/metadata"
 import { routes, site } from "@/lib/site"
 import { breadcrumbSchema, graph, webPageSchema } from "@/lib/structured-data"
 
-const title = "Blog: Vokabeln lernen für die Schule"
+const title = "Blog: Anleitungen für Vokabeln und Vokabeltests"
 const description =
-  "Anleitungen zum Vokabeln lernen: wie du Wörter schneller lernst, sie behältst und dich auf den Vokabeltest vorbereitest."
+  "Anleitungen für die Schule: wie du Vokabeln schnell lernst, sie nicht vergisst, deine Liste auf die Tage verteilst und dich auf den Vokabeltest vorbereitest."
 
 export const metadata: Metadata = pageMetadata({ title, description, path: routes.blog })
 
