@@ -2,15 +2,18 @@
  * Single source of truth for site-wide SEO metadata. Consumed by the layout
  * metadata, structured data builders, sitemap, robots and llms.txt.
  */
+import { billing } from "./billing"
+import { facts } from "./facts"
+
 export const site = {
   name: "Vocafy",
-  // Used in <title> templates and OG site name
-  title: "Vocafy: Vokabeln lernen, bis sie im Test sitzen",
+  // The <title> of the home page, which holds the topic "Vokabeltrainer" (the SEO pages hold the others,
+  // see lib/landing-pages.ts). Other pages use the template "<title> | Vocafy".
+  title: "Vokabeltrainer für die Schule: Fehler nachtippen | Vocafy",
   shortName: "Vocafy",
   url: "https://vocafy.ch",
   appUrl: "https://app.vocafy.ch",
-  description:
-    "Vocafy ist der Vokabeltrainer, bei dem du falsch getippte Wörter nochmals richtig tippst. Eigene Listen, Lernen in 8er-Runden, Test und Zuordnen. 14 Tage kostenlos testen, danach ab CHF 2.90 im Monat.",
+  description: `Der Vokabeltrainer für die Schule: Falsch getippte Wörter tippst du nochmals richtig. Eigene Listen, Runden mit ${facts.roundSize} Wörtern. ${billing.trialDays} Tage kostenlos testen.`,
   // Concise version for OG/Twitter (kept under ~200 chars)
   shortDescription:
     "Falsch getippt? Dann tippst du es nochmal richtig. Vocafy ist der Vokabeltrainer für Schule und Prüfungen. 14 Tage kostenlos testen.",
@@ -18,8 +21,10 @@ export const site = {
   // Languages the product supports learning in (used for hreflang-style hints & schema)
   languages: ["Englisch", "Französisch", "Deutsch"],
   keywords: [
-    "Vokabeln lernen",
     "Vokabeltrainer",
+    "Vokabeltrainer online",
+    "Vokabeltrainer App",
+    "Vokabeln lernen",
     "Vokabeltest",
     "Vokabeln abfragen",
     "Vokabeln lernen online",
@@ -66,7 +71,7 @@ export const routes = {
 /** Primary landing pages, reused for footer links, internal linking and sitemap. */
 export const landingPages = [
   { href: routes.vocabularyLearning, label: "Vokabeln lernen" },
-  { href: routes.vocabularyTest, label: "Vokabeltest" },
-  { href: routes.languageLearning, label: "Sprachen lernen" },
+  { href: routes.vocabularyTest, label: "Vokabeltest üben" },
+  { href: routes.languageLearning, label: "Englisch Vokabeln lernen" },
   { href: routes.quizletAlternative, label: "Quizlet-Alternative" },
 ] as const

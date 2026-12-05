@@ -42,7 +42,7 @@ export default function HomePage() {
       {/* One round, in captures of the app */}
       <section className="sec" aria-labelledby="runde" data-loc="round">
         <div className="wrap round-head">
-          <h2 id="runde">So läuft eine Runde</h2>
+          <h2 id="runde">So läuft eine Runde im Vokabeltrainer</h2>
           <p className="measure muted">
             Fünf Aufnahmen aus der App am Handy. Ihre Knöpfe sind englisch beschriftet, deine Wörter sind die aus
             deinem Schulbuch.

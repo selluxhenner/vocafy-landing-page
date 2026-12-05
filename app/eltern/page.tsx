@@ -1,20 +1,30 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ClosingAction } from "@/components/closing-action"
+import { FaqAccordion } from "@/components/faq-accordion"
 import { JsonLd } from "@/components/json-ld"
 import { TrackOnOpen } from "@/components/measure"
 import { OutLink } from "@/components/out-link"
 import { PageShell } from "@/components/page-shell"
 import { billing } from "@/lib/billing"
 import { facts } from "@/lib/facts"
+import { faqsByQuestion } from "@/lib/faqs"
 import { cancelMailUrl, contactEmail } from "@/lib/links"
 import { pageMetadata } from "@/lib/metadata"
 import { buyable, price } from "@/lib/prices"
 import { routes } from "@/lib/site"
-import { breadcrumbSchema, graph, webPageSchema } from "@/lib/structured-data"
+import { breadcrumbSchema, faqPageSchema, graph, webPageSchema } from "@/lib/structured-data"
 
-const title = "Für Eltern: was Vocafy ist und was es kostet"
-const description = `Vocafy ist ein Vokabeltrainer für Schulkinder. ${billing.trialDays} Tage testen ohne Zahlungsdaten, danach ${price.coreMonthly} im Monat oder ${price.coreYearly} im Jahr. Daten in Deutschland, Zahlung über Stripe.`
+// Topic of this page: parents who want to help their child learn vocabulary ("Kind Vokabeln lernen helfen").
+const title = "Kind beim Vokabeln lernen helfen: für Eltern"
+const description = `So hilfst du deinem Kind beim Vokabeln lernen, auch ohne die Sprache zu können. Und was Vocafy ist und kostet: ${billing.trialDays} Tage testen, dann ${price.coreMonthly} im Monat.`
+
+/** Questions parents ask, answered on this page (lib/faqs.ts). */
+const parentFaqs = faqsByQuestion(
+  "Wie kann ich meinem Kind beim Vokabeln lernen helfen?",
+  "Muss ich die Fremdsprache selbst können, um mein Kind abzufragen?",
+  "Soll ich mein Kind am Abend vor dem Vokabeltest noch abfragen?",
+)
 
 export const metadata: Metadata = pageMetadata({ title, description, path: routes.parents })
 
@@ -25,6 +35,7 @@ export default function ParentsPage() {
       { name: "Start", path: "/" },
       { name: "Für Eltern", path: routes.parents },
     ]),
+    faqPageSchema(parentFaqs),
   )
 
   return (
@@ -35,10 +46,11 @@ export default function ParentsPage() {
       {/* The violet field: the colour of everything addressed to parents */}
       <section className="parents" data-loc="page-head">
         <div className="wrap pagehead">
-          <h1>Für Eltern</h1>
+          <h1>Für Eltern: wenn dein Kind Vokabeln lernen muss</h1>
           <p className="lead">
             Dein Kind hat dir diese Seite gezeigt, weil es mit Vocafy für die Schule lernen will. Hier steht kurz, was
-            das ist, was es kostet und wo die Daten liegen.
+            das ist, was es kostet, wo die Daten liegen und wie du beim Vokabeln lernen helfen kannst, auch ohne die
+            Sprache selbst zu können.
           </p>
         </div>
       </section>
@@ -106,12 +118,24 @@ export default function ParentsPage() {
             keine persönlichen Angaben. Mehr steht in der <Link href={routes.privacy}>Datenschutzerklärung</Link>.
           </p>
 
-          <h2>Fragen</h2>
+          <h2>Kontakt</h2>
           <p>
             Schreib an <a href={`mailto:${contactEmail}`}>{contactEmail}</a>. Die Antwort kommt
             von Kevin selbst. Wie Vocafy entstanden ist, steht in der <Link href={routes.story}>Geschichte</Link>.
           </p>
           </div>
+        </div>
+      </section>
+
+      <section className="sec" aria-labelledby="fragen" data-loc="faq">
+        <div className="wrap stack-l">
+          <h2 id="fragen">Häufige Fragen von Eltern</h2>
+          <FaqAccordion faqs={parentFaqs} />
+          <p className="measure">
+            Mehr dazu im Blog:{" "}
+            <Link href={`${routes.blog}/vokabeltest-morgen`}>Vokabeltest morgen: so lernst du heute Abend noch</Link> und{" "}
+            <Link href={`${routes.blog}/wie-viele-vokabeln-pro-tag`}>Wie viele Vokabeln pro Tag?</Link>
+          </p>
         </div>
       </section>
 
