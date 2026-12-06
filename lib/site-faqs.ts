@@ -51,8 +51,14 @@ const maker: QA = {
     "Kevin Schmid aus der Schweiz. Er hat Vocafy 2023 als Schüler gebaut, weil er falsch getippte Wörter nochmal tippen wollte, bis sie sitzen. Wie es dazu kam, steht auf der Seite Geschichte. Seine Adresse steht im Impressum.",
 }
 
-/** Home: cost, cancelling, devices, lists from the school book, data, who is behind it. */
-export const homeFaqs: QA[] = [cost, cancel, devices, lists, data, maker]
+/** The long question the home page answers: which app to learn vocabulary with (topic "Vokabeltrainer"). */
+const whichApp = pick(
+  "Welche App ist gut zum Vokabeln lernen für die Schule?",
+  "Eine, mit der du die Wörter aus deinem Unterricht abfragst und selbst schreibst, statt sie nur anzuschauen. Vocafy ist dafür gebaut: Du tippst jede Antwort und tippst Fehler richtig nach.",
+)
+
+/** Home: which app, cost, cancelling, devices, lists from the school book, data, who is behind it. */
+export const homeFaqs: QA[] = [whichApp, cost, cancel, devices, lists, data, maker]
 
 export const pricingFaqs: QA[] = [
   cost,

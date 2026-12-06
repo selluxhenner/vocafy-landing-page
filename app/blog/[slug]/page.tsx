@@ -3,16 +3,18 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { ClosingAction } from "@/components/closing-action"
 import { ContentBlocks } from "@/components/content-blocks"
+import { FaqAccordion } from "@/components/faq-accordion"
 import { MainAction } from "@/components/hex"
 import { JsonLd } from "@/components/json-ld"
 import { PageShell } from "@/components/page-shell"
 import { Prose } from "@/components/prose"
 import { RedirectPage } from "@/components/redirect-page"
 import { articles, getArticle, articlePath, wordCount } from "@/lib/blog"
+import { faqsByQuestion } from "@/lib/faqs"
 import { legacyBlog, redirectMetadata } from "@/lib/legacy"
 import { pageMetadata } from "@/lib/metadata"
 import { routes } from "@/lib/site"
-import { articleSchema, breadcrumbSchema, graph } from "@/lib/structured-data"
+import { articleSchema, breadcrumbSchema, faqPageSchema, graph } from "@/lib/structured-data"
 
 /**
  * Articles from lib/blog.ts, plus the old English article addresses from lib/redirects.ts
@@ -54,6 +56,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   }
 
   const path = articlePath(article)
+  // The questions under the article; the FAQPage schema holds exactly these.
+  const faqs = faqsByQuestion(...(article.faqs ?? []))
+  const sources = article.sources ?? []
   const jsonLd = graph(
     articleSchema({
       title: article.title,
@@ -68,6 +73,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       { name: "Blog", path: routes.blog },
       { name: article.title, path },
     ]),
+    ...(faqs.length > 0 ? [faqPageSchema(faqs)] : []),
   )
 
   return (
@@ -120,6 +126,28 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                 </section>
               ))}
             </Prose>
+
+            {faqs.length > 0 ? (
+              <section className="stack-l" style={{ marginTop: "3.5rem" }} aria-labelledby="fragen" data-loc="faq">
+                <h2 id="fragen">Häufige Fragen</h2>
+                <FaqAccordion faqs={faqs} />
+              </section>
+            ) : null}
+
+            {sources.length > 0 ? (
+              <section className="stack" style={{ marginTop: "3.5rem" }} aria-labelledby="quellen" data-loc="sources">
+                <h2 id="quellen">Studien zu diesem Artikel</h2>
+                <ul className="linklist small">
+                  {sources.map((source) => (
+                    <li key={source.href}>
+                      <a href={source.href} rel="noopener">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null}
 
             {article.related.length > 0 ? (
               <div className="stack-l" style={{ marginTop: "3.5rem" }} data-loc="related">

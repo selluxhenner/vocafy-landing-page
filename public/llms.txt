@@ -39,12 +39,20 @@ Vocafy (https://vocafy.ch) kommt aus der Schweiz und richtet sich an Schülerinn
 - Preise: https://vocafy.ch/preise
 - Kostenlos testen: https://vocafy.ch/start
 - Vokabeln lernen: https://vocafy.ch/vokabeln-lernen
-- Vokabeltest: https://vocafy.ch/vokabeltest
-- Englisch und Französisch Vokabeln lernen: https://vocafy.ch/sprachen-lernen
+- Vokabeltest üben: https://vocafy.ch/vokabeltest
+- Englisch Vokabeln lernen: https://vocafy.ch/sprachen-lernen
 - Quizlet-Alternative: https://vocafy.ch/quizlet-alternative
-- Für Eltern: https://vocafy.ch/eltern
+- Für Eltern (Kind beim Vokabeln lernen helfen): https://vocafy.ch/eltern
 - Wie Vocafy entstanden ist: https://vocafy.ch/geschichte
 - Blog: https://vocafy.ch/blog
+- Vokabeln schnell lernen: https://vocafy.ch/blog/vokabeln-schneller-lernen
+- Lernmethoden für Vokabeln: https://vocafy.ch/blog/lernmethoden-vokabeln
+- Vokabeln merken: https://vocafy.ch/blog/neue-woerter-merken
+- Vokabeln für die Prüfung lernen: https://vocafy.ch/blog/vokabeln-pruefung-vorbereiten
+- Falsche Freunde Englisch–Deutsch: https://vocafy.ch/blog/falsche-freunde-englisch-deutsch
+- Vokabeltest morgen: https://vocafy.ch/blog/vokabeltest-morgen
+- Wie viele Vokabeln pro Tag: https://vocafy.ch/blog/wie-viele-vokabeln-pro-tag
+- Französisch Vokabeln lernen: https://vocafy.ch/blog/franzoesisch-vokabeln-lernen
 - Datenschutz: https://vocafy.ch/datenschutz
 - AGB: https://vocafy.ch/agb
 

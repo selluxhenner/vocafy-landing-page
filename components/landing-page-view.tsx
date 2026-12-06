@@ -6,7 +6,7 @@ import { MainAction } from "@/components/hex"
 import { JsonLd } from "@/components/json-ld"
 import { PageShell } from "@/components/page-shell"
 import { Prose } from "@/components/prose"
-import { faqsByCategory } from "@/lib/faqs"
+import { faqsByQuestion } from "@/lib/faqs"
 import type { LandingPage } from "@/lib/landing-pages"
 import { termsLine } from "@/lib/prices"
 import { breadcrumbSchema, faqPageSchema, graph, webPageSchema } from "@/lib/structured-data"
@@ -16,7 +16,7 @@ import { breadcrumbSchema, faqPageSchema, graph, webPageSchema } from "@/lib/str
  * it is used for the breadcrumb only, never as a label above the heading.
  */
 export function LandingPageView({ page }: { page: LandingPage }) {
-  const faqs = faqsByCategory(...page.faqCategories)
+  const faqs = faqsByQuestion(...page.faqs)
 
   const jsonLd = graph(
     webPageSchema({ title: page.metaTitle, description: page.description, path: page.path }),
@@ -78,7 +78,7 @@ export function LandingPageView({ page }: { page: LandingPage }) {
       {faqs.length > 0 ? (
         <section className="sec" aria-labelledby="fragen" data-loc="faq">
           <div className="wrap stack-l">
-            <h2 id="fragen">Fragen</h2>
+            <h2 id="fragen">Häufige Fragen</h2>
             <FaqAccordion faqs={faqs} />
           </div>
         </section>
